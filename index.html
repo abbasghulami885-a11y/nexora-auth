@@ -4,53 +4,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100d20">
+<meta name="theme-color" content="#090909">
 <title>NEXORA</title>
 <style>
-:root{--bg:#100d20;--surface:#19152d;--surface2:#211b3b;--surface3:#2d2450;--line:#393052;--purple:#9d7cff;--blue:#628cff;--text:#f7f4ff;--muted:#aaa3c4;--red:#ff7d91}
+:root{
+ --bg:#090909;--surface:#151515;--surface2:#202020;--surface3:#292929;
+ --line:#393329;--gold:#d6ad50;--gold2:#f1d58b;--text:#f8f5ed;
+ --muted:#aaa397;--red:#ff8790;--green:#69d6a0;--blue:#55aaff
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#35245f 0,transparent 45%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#4b391b 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
 button,input,textarea{font:inherit}
-button{border:0;cursor:pointer;color:white;font-weight:650;border-radius:13px;padding:12px 16px;background:linear-gradient(120deg,var(--purple),var(--blue))}
-button:disabled{opacity:.55;cursor:not-allowed}
-.secondary{background:var(--surface3);border:1px solid #ffffff12}
+button{border:1px solid #d6ad5066;cursor:pointer;color:#17130a;font-weight:750;border-radius:12px;padding:11px 15px;background:linear-gradient(120deg,var(--gold2),var(--gold))}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#29251c;color:var(--gold2);border:1px solid #8c713b}
 .ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-.danger{background:#713044}
+.danger{background:#59272a;color:#fff;border:1px solid #8e3b40}
 .hidden{display:none!important}
 .muted{color:var(--muted)}
 .tiny{font-size:12px}
 .app{max-width:1180px;margin:auto;padding:18px;min-height:100vh}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#a17bff,#426be8);font-weight:900;font-size:23px}
-.brand-name{font-weight:900;letter-spacing:2px;font-size:22px}
+.brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#f4dc9b,#a87920);color:#100d06;font-weight:950;font-size:24px}
+.brand-name{font-weight:950;letter-spacing:3px;font-size:22px;color:var(--gold2)}
 .brand-tag{font-size:11px;color:var(--muted);margin-top:2px}
 .auth-shell{min-height:90vh;display:grid;place-items:center}
-.auth-card{width:min(100%,470px);padding:28px;background:#19152df2;border:1px solid var(--line);border-radius:26px}
-.auth-brand{justify-content:center;margin:0 0 24px}
+.auth-card{width:min(100%,470px);padding:28px;background:#151515f5;border:1px solid #705a30;border-radius:24px;box-shadow:0 20px 70px #0009}
+.auth-brand{justify-content:center;margin-bottom:24px}
 .auth-title{text-align:center;font-size:25px;margin:0 0 8px}
 .auth-sub{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 22px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;padding:5px;border-radius:15px;background:#100d20}
-.tabs button{background:transparent;color:var(--muted)}
-.tabs button.active{background:linear-gradient(120deg,var(--purple),var(--blue));color:white}
-.label{display:block;font-size:13px;color:#d9d2f3;margin:10px 0 7px}
-.field{width:100%;border:1px solid var(--line);border-radius:13px;background:#100d20;color:var(--text);padding:14px;outline:none}
-.field:focus{border-color:var(--purple)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;padding:5px;border-radius:14px;background:#090909}
+.tabs button{background:transparent;color:var(--muted);border:0}
+.tabs button.active{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#17120a}
+.label{display:block;font-size:13px;color:var(--gold2);margin:10px 0 7px}
+.field{width:100%;border:1px solid var(--line);border-radius:12px;background:#090909;color:var(--text);padding:13px;outline:none}
+.field:focus{border-color:var(--gold)}
 .full{width:100%;margin-top:12px}
-.status{margin-top:12px;min-height:20px;text-align:center;color:#d5c8ff;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.status{margin-top:12px;min-height:20px;text-align:center;color:var(--gold2);font-size:13px;line-height:1.7;overflow-wrap:anywhere}
 #recaptcha-container{display:flex;justify-content:center;overflow:hidden;margin-top:12px}
 .shell{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;align-items:start}
-.sidebar,.panel{background:#19152df0;border:1px solid var(--line);border-radius:22px}
+.sidebar,.panel{background:#151515f2;border:1px solid var(--line);border-radius:20px}
 .sidebar{padding:18px;position:sticky;top:15px}
 .side-user{display:flex;align-items:center;gap:11px;padding:16px 3px 20px;border-bottom:1px solid var(--line);margin-bottom:14px}
-.avatar{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover;background:var(--surface3);border:2px solid #9876ed}
+.avatar{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover;background:var(--surface3);border:2px solid var(--gold)}
 .avatar.large{width:112px;height:112px;border-width:3px}
 .side-user strong,.side-user small{display:block;overflow-wrap:anywhere}
 .side-user small{font-size:11px;color:var(--muted);margin-top:4px}
 .nav{display:grid;gap:7px}
-.nav button{display:flex;align-items:center;gap:11px;text-align:start;background:transparent;color:#c5bddf;border:1px solid transparent}
-.nav button.active{background:linear-gradient(100deg,#7549bd55,#426be833);border-color:#9d7cff55;color:white}
-.nav .ico{width:25px;text-align:center;font-size:17px}
-.side-foot{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.nav button{display:flex;align-items:center;gap:11px;text-align:start;background:transparent;color:#d3c9b4;border:1px solid transparent}
+.nav button.active{background:#8e6b2a33;border-color:#d6ad5066;color:var(--gold2)}
 .main{min-width:0}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 17px}
 .topbar h1{font-size:23px;margin:0}
@@ -58,12 +60,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .top-actions{display:flex;gap:8px}
 .panel{padding:20px;margin-bottom:15px}
 .panel h2,.panel h3{margin:0 0 13px}
-.welcome{padding:24px;background:linear-gradient(115deg,#51348a,#263f85);border:1px solid #a68aff55;border-radius:22px;margin-bottom:15px}
-.welcome h2{margin:0 0 7px;font-size:22px}
-.welcome p{margin:0;color:#e3dcff;font-size:13px}
+.welcome{padding:24px;background:linear-gradient(115deg,#493819,#1e1b14);border:1px solid #d6ad5066;border-radius:20px;margin-bottom:15px}
+.welcome h2{margin:0 0 7px;font-size:22px;color:var(--gold2)}
+.welcome p{margin:0;color:#e3d7b9;font-size:13px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
-.stat{padding:15px;background:var(--surface);border:1px solid var(--line);border-radius:17px}
-.stat strong{font-size:22px;display:block}
+.stat{padding:15px;background:var(--surface);border:1px solid var(--line);border-radius:15px}
+.stat strong{font-size:22px;display:block;color:var(--gold2)}
 .stat span{font-size:11px;color:var(--muted)}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
 .section-head h2,.section-head h3{margin:0}
@@ -77,71 +79,71 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .list-row button{padding:9px 12px;font-size:12px}
 .empty{padding:26px 12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
 .profile-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px}
-.profile-preview{text-align:center;padding:18px;background:var(--surface2);border-radius:18px}
+.profile-preview{text-align:center;padding:18px;background:var(--surface2);border-radius:17px}
 .profile-preview h3{margin:12px 0 4px}
 .profile-preview p{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.photo-label{display:block;margin:12px auto 0;padding:10px;border-radius:11px;background:var(--surface3);font-size:12px;cursor:pointer}
+.photo-label{display:block;margin:12px auto 0;padding:10px;border-radius:10px;background:var(--surface3);font-size:12px;cursor:pointer;color:var(--gold2)}
 .chat-panel{padding:0;overflow:hidden}
 .chat-head{display:flex;align-items:center;gap:11px;padding:15px 18px;border-bottom:1px solid var(--line)}
 .chat-head .person-info{flex:1}
-.messages{height:min(53vh,520px);overflow:auto;padding:17px;display:flex;flex-direction:column;gap:10px;background:#100d20}
-.bubble{max-width:82%;padding:11px 14px;border-radius:16px 16px 16px 5px;background:#30284b;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.6}
-.bubble.mine{align-self:flex-end;background:linear-gradient(130deg,#6541a5,#3654a4);border-radius:16px 16px 5px 16px}
-.bubble time{display:block;font-size:10px;color:#d5c9f0;margin-top:5px}
+.presence{font-size:11px;color:var(--muted);margin-top:4px}
+.presence.online{color:var(--green)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-inline-end:5px}
+.dot.online{background:var(--green);box-shadow:0 0 8px #69d6a0}
+.messages{height:min(53vh,520px);overflow:auto;padding:17px;display:flex;flex-direction:column;gap:10px;background:#0d0d0d}
+.bubble{max-width:82%;padding:11px 14px;border-radius:15px 15px 15px 5px;background:#29251d;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.6;border:1px solid #55452b}
+.bubble.mine{align-self:flex-end;background:linear-gradient(130deg,#59451f,#3d321d);border-radius:15px 15px 5px 15px}
+.bubble time{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:10px;color:#d7c69e;margin-top:5px}
+.ticks{font-size:13px;letter-spacing:-4px;padding-inline-end:4px;color:#b9b4a7;font-weight:900}
+.ticks.read{color:#35aaff}
 .composer{display:flex;gap:8px;padding:13px;border-top:1px solid var(--line)}
 .composer .field{flex:1;min-width:0;margin:0}
 .composer button{white-space:nowrap}
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.notice{padding:13px;border-radius:13px;background:#33264f;color:#d9ccff;font-size:12px;line-height:1.8}
+.notice{padding:13px;border-radius:12px;background:#332a1b;color:#e5d2a5;font-size:12px;line-height:1.8}
 .bottom-nav{display:none}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(max-width:760px){
-.app{padding:12px}.shell{display:block}.sidebar{display:none}
-.topbar{margin:6px 3px 14px}.topbar h1{font-size:20px}
-.main{padding-bottom:75px}
-.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:20;bottom:0;left:0;right:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#17132bf2;border-top:1px solid var(--line)}
-.bottom-nav button{background:transparent;color:var(--muted);padding:7px 2px;font-size:10px;display:grid;gap:3px;justify-items:center}
-.bottom-nav button.active{color:#c6aaff;background:#392a5c}
-.bottom-nav span:first-child{font-size:18px}
-.panel{padding:16px}.profile-layout{grid-template-columns:1fr}
-.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}
-.welcome{padding:20px}.messages{height:52vh}.auth-card{padding:22px}
+ .app{padding:12px}.shell{display:block}.sidebar{display:none}
+ .topbar{margin:6px 3px 14px}.topbar h1{font-size:20px}
+ .main{padding-bottom:75px}
+ .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:20;bottom:0;left:0;right:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#171717f5;border-top:1px solid var(--line)}
+ .bottom-nav button{background:transparent;color:var(--muted);padding:7px 2px;font-size:10px;display:grid;gap:3px;justify-items:center;border:0}
+ .bottom-nav button.active{color:var(--gold2);background:#55401f}
+ .bottom-nav span:first-child{font-size:18px}
+ .panel{padding:16px}.profile-layout{grid-template-columns:1fr}
+ .stats{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}
+ .welcome{padding:20px}.messages{height:52vh}.auth-card{padding:22px}
 }
 </style>
 </head>
 <body>
-
 <div id="authView" class="auth-shell app">
 <section class="auth-card">
-<div class="brand auth-brand"><div class="brand-mark">N</div><div><div class="brand-name">NEXORA</div><div class="brand-tag">ارتباط بدون مرز</div></div></div>
-<h1 class="auth-title">به دنیای NEXORA خوش آمدی</h1>
-<p class="auth-sub">ارتباط ساده، سریع و نزدیک؛ با دوستانت در هر جا.</p>
-<div class="tabs"><button id="loginTab" class="active">ورود</button><button id="signupTab">ساخت حساب</button></div>
-<div id="nameWrap" class="hidden"><label class="label">نام کامل</label><input id="nameInput" class="field" maxlength="50" placeholder="نام کامل"></div>
-<label class="label">شماره تلفن با کد کشور</label>
-<input id="phoneInput" class="field" type="tel" placeholder="+989123456789" dir="ltr">
-<button id="sendCodeBtn" class="full">ارسال کد تأیید</button>
-<div id="codeWrap" class="hidden"><label class="label">کد پیامک‌شده</label><input id="codeInput" class="field" inputmode="numeric" placeholder="123456" dir="ltr"><button id="verifyBtn" class="full">تأیید و ادامه</button></div>
-<div id="recaptcha-container"></div>
-<div id="authStatus" class="status"></div>
-<p class="muted tiny" style="text-align:center">کد تأیید را با هیچ‌کس به اشتراک نگذار.</p>
-<button id="authLangBtn" class="ghost full">English</button>
+ <div class="brand auth-brand"><div class="brand-mark">N</div><div><div class="brand-name">NEXORA</div><div class="brand-tag">ارتباط بدون مرز</div></div></div>
+ <h1 class="auth-title">به دنیای NEXORA خوش آمدی</h1>
+ <p class="auth-sub">ارتباط ساده، سریع و نزدیک؛ با دوستانت در هر جا.</p>
+ <div class="tabs"><button id="loginTab" class="active">ورود</button><button id="signupTab">ساخت حساب</button></div>
+ <div id="nameWrap" class="hidden"><label class="label">نام کامل</label><input id="nameInput" class="field" maxlength="50" placeholder="نام کامل"></div>
+ <label class="label">شماره تلفن با کد کشور</label>
+ <input id="phoneInput" class="field" type="tel" placeholder="+989123456789" dir="ltr">
+ <button id="sendCodeBtn" class="full">ارسال کد تأیید</button>
+ <div id="codeWrap" class="hidden"><label class="label">کد پیامک‌شده</label><input id="codeInput" class="field" inputmode="numeric" placeholder="123456" dir="ltr"><button id="verifyBtn" class="full">تأیید و ادامه</button></div>
+ <div id="recaptcha-container"></div><div id="authStatus" class="status"></div>
+ <p class="muted tiny" style="text-align:center">کد تأیید را با هیچ‌کس به اشتراک نگذار.</p>
+ <button id="authLangBtn" class="ghost full">English</button>
 </section>
 </div>
 
 <div id="appView" class="app hidden">
 <div class="shell">
 <aside class="sidebar">
-<div class="brand"><div class="brand-mark">N</div><div><div class="brand-name">NEXORA</div><div class="brand-tag">ارتباط بدون مرز</div></div></div>
-<div class="side-user"><img id="sideAvatar" class="avatar" alt=""><div><strong id="sideName">NEXORA</strong><small id="sideUid">شناسه کاربری</small></div></div>
-<nav class="nav" id="sideNav">
-<button data-page="home" class="active">⌂ خانه</button>
-<button data-page="contacts">♙ مخاطبان</button>
-<button data-page="chats">▤ پیام‌ها</button>
-<button data-page="profile">◉ پروفایل</button>
-<button data-page="settings">⚙ تنظیمات</button>
-</nav>
-<div class="side-foot"><button id="logoutBtn" class="danger" style="width:100%">خروج از حساب</button></div>
+ <div class="brand"><div class="brand-mark">N</div><div><div class="brand-name">NEXORA</div><div class="brand-tag">ارتباط بدون مرز</div></div></div>
+ <div class="side-user"><img id="sideAvatar" class="avatar" alt=""><div><strong id="sideName">NEXORA</strong><small id="sideUid">شناسه کاربری</small><small id="myPresence">● آفلاین</small></div></div>
+ <nav class="nav" id="sideNav">
+  <button data-page="home" class="active">⌂ خانه</button><button data-page="contacts">♙ مخاطبان</button><button data-page="chats">▤ پیام‌ها</button><button data-page="profile">◉ پروفایل</button><button data-page="settings">⚙ تنظیمات</button>
+ </nav>
+ <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px"><button id="logoutBtn" class="danger" style="width:100%">خروج از حساب</button></div>
 </aside>
 
 <main class="main">
@@ -149,48 +151,44 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div id="globalStatus" class="status" role="status"></div>
 
 <section id="page-home" class="page">
-<div class="welcome"><h2 id="welcomeName">سلام، به NEXORA خوش آمدی</h2><p>یک فضای امن و ساده برای گفتگو با کسانی که برایت مهم‌اند.</p></div>
-<div class="stats">
-<div class="stat"><strong id="statContacts">0</strong><span>مخاطب</span></div>
-<div class="stat"><strong id="statChats">0</strong><span>گفت‌وگو</span></div>
-<div class="stat"><strong>✓</strong><span>حساب فعال</span></div>
-</div>
-<section class="panel"><h3>شروع سریع</h3><button id="goContacts">افزودن مخاطب</button> <button id="goChats" class="secondary">دیدن پیام‌ها</button></section>
-<section class="panel"><div class="section-head"><h3>آخرین گفت‌وگوها</h3><button class="ghost" data-go="chats">همه</button></div><div id="homeRecent" class="empty">هنوز گفت‌وگویی نداری.</div></section>
+ <div class="welcome"><h2 id="welcomeName">سلام، به NEXORA خوش آمدی</h2><p>یک فضای امن و ساده برای گفتگو با کسانی که برایت مهم‌اند.</p></div>
+ <div class="stats">
+  <div class="stat"><strong id="statContacts">0</strong><span>مخاطب</span></div>
+  <div class="stat"><strong id="statChats">0</strong><span>گفت‌وگو</span></div>
+  <div class="stat"><strong>✓</strong><span>حساب فعال</span></div>
+ </div>
+ <section class="panel"><h3>شروع سریع</h3><button id="goContacts">افزودن مخاطب</button> <button id="goChats" class="secondary">دیدن پیام‌ها</button></section>
+ <section class="panel"><div class="section-head"><h3>آخرین گفت‌وگوها</h3><button class="ghost" data-go="chats">همه</button></div><div id="homeRecent" class="empty">هنوز گفت‌وگویی نداری.</div></section>
 </section>
 
 <section id="page-contacts" class="page hidden">
-<section class="panel"><h3>افزودن مخاطب جدید</h3><p class="muted tiny">شناسه کاربری NEXORA دوستت را وارد کن.</p><div style="display:flex;gap:8px"><input id="contactUid" class="field" dir="ltr" placeholder="User ID"><button id="addContactBtn">افزودن</button></div></section>
-<section class="panel"><div class="section-head"><h3>فهرست مخاطبان</h3><span class="muted tiny" id="contactCount">0</span></div><input id="contactSearch" class="field search" placeholder="جست‌وجو در مخاطبان"><div id="contactsList" class="empty">در حال بارگذاری...</div></section>
+ <section class="panel"><h3>افزودن مخاطب جدید</h3><p class="muted tiny">شناسه کاربری NEXORA دوستت را وارد کن.</p><div style="display:flex;gap:8px"><input id="contactUid" class="field" dir="ltr" placeholder="User ID"><button id="addContactBtn">افزودن</button></div></section>
+ <section class="panel"><div class="section-head"><h3>فهرست مخاطبان</h3><span class="muted tiny" id="contactCount">0</span></div><input id="contactSearch" class="field search" placeholder="جست‌وجو در مخاطبان"><div id="contactsList" class="empty">در حال بارگذاری...</div></section>
 </section>
 
 <section id="page-chats" class="page hidden"><section class="panel"><h3>پیام‌ها و گفت‌وگوها</h3><input id="chatSearch" class="field search" placeholder="جست‌وجوی گفتگو"><div id="chatsList" class="empty">—</div></section></section>
 
 <section id="page-profile" class="page hidden">
-<section class="panel"><h3>پروفایل من</h3><div class="profile-layout">
-<div class="profile-preview"><img id="profileAvatar" class="avatar large" alt=""><h3 id="profilePreviewName">NEXORA</h3><p id="profilePreviewUid"></p><label for="photoInput" class="photo-label">انتخاب عکس از گالری</label><input id="photoInput" type="file" accept="image/*" class="hidden"></div>
-<div><label class="label">نام نمایشی</label><input id="profileName" class="field" maxlength="50"><label class="label">درباره من</label><textarea id="profileBio" class="field" maxlength="160" rows="3"></textarea><p class="muted tiny">شناسه کاربری برای افزودن مخاطب استفاده می‌شود.</p><button id="copyUidBtn" class="secondary">کپی شناسه من</button><button id="saveProfileBtn" style="width:100%;margin-top:12px">ذخیره تغییرات</button></div>
-</div></section>
+ <section class="panel"><h3>پروفایل من</h3><div class="profile-layout">
+  <div class="profile-preview"><img id="profileAvatar" class="avatar large" alt=""><h3 id="profilePreviewName">NEXORA</h3><p id="profilePreviewUid"></p><label for="photoInput" class="photo-label">انتخاب عکس از گالری</label><input id="photoInput" type="file" accept="image/*" class="hidden"></div>
+  <div><label class="label">نام نمایشی</label><input id="profileName" class="field" maxlength="50"><label class="label">درباره من</label><textarea id="profileBio" class="field" maxlength="160" rows="3"></textarea><p class="muted tiny">شناسه کاربری برای افزودن مخاطب استفاده می‌شود.</p><button id="copyUidBtn" class="secondary">کپی شناسه من</button><button id="saveProfileBtn" style="width:100%;margin-top:12px">ذخیره تغییرات</button></div>
+ </div></section>
 </section>
 
 <section id="page-settings" class="page hidden">
-<section class="panel"><h3>تنظیمات برنامه</h3><div class="setting-row"><strong>زبان برنامه</strong><button id="settingsLangBtn" class="secondary">English</button></div><div class="setting-row"><strong>حساب کاربری</strong><button id="settingsLogout" class="danger">خروج</button></div></section>
-<section class="panel"><h3>درباره NEXORA</h3><p class="muted">NEXORA برای ارتباط ساده و بدون مرز ساخته می‌شود.</p><div class="notice">نسخه فعلی شامل ورود پیامکی، پروفایل، مخاطبان و پیام‌رسانی متنی است. تماس صوتی و تصویری و ارسال رسانه هنوز فعال نیستند.</div></section>
+ <section class="panel"><h3>تنظیمات برنامه</h3><div class="setting-row"><strong>زبان برنامه</strong><button id="settingsLangBtn" class="secondary">English</button></div><div class="setting-row"><strong>حساب کاربری</strong><button id="settingsLogout" class="danger">خروج</button></div></section>
+ <section class="panel"><h3>درباره NEXORA</h3><p class="muted">NEXORA برای ارتباط ساده و بدون مرز ساخته می‌شود.</p><div class="notice">نسخه فعلی شامل ورود پیامکی، پروفایل، مخاطبان، پیام متنی، وضعیت آنلاین و رسید خواندن است. تماس صوتی و تصویری، اعلان پوش و ارسال رسانه هنوز فعال نیستند.</div></section>
 </section>
 
 <section id="chatPanel" class="panel chat-panel hidden">
-<div class="chat-head"><button id="closeChatBtn" class="ghost">←</button><img id="chatAvatar" class="avatar" alt=""><div class="person-info"><strong id="chatName"></strong><small id="chatUid"></small></div></div>
-<div id="messages" class="messages"></div>
-<div class="composer"><input id="messageInput" class="field" maxlength="2000" placeholder="پیامت را بنوی..."><button id="sendMessageBtn">ارسال</button></div>
+ <div class="chat-head"><button id="closeChatBtn" class="ghost">←</button><img id="chatAvatar" class="avatar" alt=""><div class="person-info"><strong id="chatName"></strong><div id="chatPresence" class="presence">آفلاین</div><small id="chatUid" class="muted"></small></div></div>
+ <div id="messages" class="messages"></div>
+ <div class="composer"><input id="messageInput" class="field" maxlength="2000" placeholder="پیامت را بنویس..."><button id="sendMessageBtn">ارسال</button></div>
 </section>
 </main>
 </div>
 <nav class="bottom-nav" id="bottomNav">
-<button class="active" data-page="home"><span>⌂</span><span>خانه</span></button>
-<button data-page="contacts"><span>♙</span><span>مخاطبان</span></button>
-<button data-page="chats"><span>▤</span><span>پیام‌ها</span></button>
-<button data-page="profile"><span>◉</span><span>پروفایل</span></button>
-<button data-page="settings"><span>⚙</span><span>تنظیمات</span></button>
+ <button class="active" data-page="home"><span>⌂</span><span>خانه</span></button><button data-page="contacts"><span>♙</span><span>مخاطبان</span></button><button data-page="chats"><span>▤</span><span>پیام‌ها</span></button><button data-page="profile"><span>◉</span><span>پروفایل</span></button><button data-page="settings"><span>⚙</span><span>تنظیمات</span></button>
 </nav>
 <footer>NEXORA · ارتباط بدون مرز</footer>
 </div>
@@ -198,416 +196,383 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <script type="module">
 import{initializeApp}from'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
 import{getAuth,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,updateProfile,signOut}from'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
-import{getDatabase,ref,get,set,update,push,onValue,onChildAdded}from'https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js';
+import{getDatabase,ref,get,set,update,push,onValue,onChildAdded,onDisconnect,serverTimestamp}from'https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js';
 
 const firebaseConfig={
-apiKey:'AIzaSyCiXqkUyIiOtKzeSWdOiY5tgAxfpT4EP2Y',
-authDomain:'nexora-f4a2e.firebaseapp.com',
-databaseURL:'https://nexora-f4a2e-default-rtdb.firebaseio.com',
-projectId:'nexora-f4a2e',
-storageBucket:'nexora-f4a2e.firebasestorage.app',
-messagingSenderId:'562225494122',
-appId:'1:562225494122:web:ba3e108b9d8b938c4e7213',
-measurementId:'G-MQ7VRH6GQN'
+ apiKey:'AIzaSyCiXqkUyIiOtKzeSWdOiY5tgAxfpT4EP2Y',
+ authDomain:'nexora-f4a2e.firebaseapp.com',
+ databaseURL:'https://nexora-f4a2e-default-rtdb.firebaseio.com',
+ projectId:'nexora-f4a2e',
+ storageBucket:'nexora-f4a2e.firebasestorage.app',
+ messagingSenderId:'562225494122',
+ appId:'1:562225494122:web:ba3e108b9d8b938c4e7213',
+ measurementId:'G-MQ7VRH6GQN'
 };
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),$=id=>document.getElementById(id);
 let lang=localStorage.getItem('nexora-language')||'fa';
 let mode='login',confirmation=null,verifier=null,user=null;
-let contacts={},profiles={},activeUid=null,activeChat=null;
-let stopContacts=null,stopMessages=null,pendingPhoto=null;
+let contacts={},profiles={},presences={},activeUid=null,activeChat=null;
+let stopContacts=null,stopMessages=null,stopReceipts=null,stopChatPresence=null,stopMyPresence=null;
+let pendingPhoto=null,deliveryStops={};
 
 const tr=(fa,en)=>lang==='fa'?fa:en;
 const key=(a,b)=>[a,b].sort().join('_');
 
 function showStatus(message,error=false,where='globalStatus'){
-const el=$(where);if(!el)return;
-el.textContent=message;
-el.style.color=error?'#ff9aaa':'#d7c8ff';
+ const el=$(where);if(!el)return;
+ el.textContent=message;el.style.color=error?'#ff9a9f':'#e5c77e';
 }
-
 function safe(s){
-return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
 function photo(v){
-return typeof v==='string'&&(v.startsWith('https://')||v.startsWith('data:image/'))?v:'';
+ return typeof v==='string'&&(v.startsWith('https://')||v.startsWith('data:image/'))?v:'';
 }
-
 function avatarSrc(v){
-return photo(v)||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" rx="50" fill="#30264d"/><text x="50" y="63" font-size="48" text-anchor="middle" fill="#c5b4ff">N</text></svg>');
+ return photo(v)||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" rx="50" fill="#302719"/><text x="50" y="63" font-size="48" text-anchor="middle" fill="#e5c77e">N</text></svg>');
 }
-
+function formatTime(v){
+ if(!v)return '';
+ try{return new Date(v).toLocaleTimeString(lang==='fa'?'fa-IR':'en-US',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}
+}
+function lastSeenText(p){
+ if(p?.state==='online')return tr('آنلاین','Online');
+ if(!p?.lastSeen)return tr('آفلاین','Offline');
+ return tr('آخرین بازدید: ','Last seen: ')+new Date(p.lastSeen).toLocaleString(lang==='fa'?'fa-IR':'en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+}
 function applyLang(){
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==='fa'?'rtl':'ltr';
-const label=lang==='fa'?'English':'فارسی';
-['authLangBtn','languageBtn','settingsLangBtn'].forEach(id=>$(id).textContent=label);
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+ const label=lang==='fa'?'English':'فارسی';
+ ['authLangBtn','languageBtn','settingsLangBtn'].forEach(id=>$(id).textContent=label);
 }
-
 function switchLang(){
-lang=lang==='fa'?'en':'fa';
-localStorage.setItem('nexora-language',lang);
-applyLang();
-renderContacts();
-renderChats();
+ lang=lang==='fa'?'en':'fa';localStorage.setItem('nexora-language',lang);applyLang();
+ renderContacts();refreshChats();if(activeUid)updateChatPresence();
 }
-
 ['authLangBtn','languageBtn','settingsLangBtn'].forEach(id=>$(id).onclick=switchLang);
 applyLang();
 
 function setMode(m){
-mode=m;
-$('nameWrap').classList.toggle('hidden',m!=='signup');
-$('loginTab').classList.toggle('active',m==='login');
-$('signupTab').classList.toggle('active',m==='signup');
+ mode=m;$('nameWrap').classList.toggle('hidden',m!=='signup');
+ $('loginTab').classList.toggle('active',m==='login');$('signupTab').classList.toggle('active',m==='signup');
 }
-$('loginTab').onclick=()=>setMode('login');
-$('signupTab').onclick=()=>setMode('signup');
+$('loginTab').onclick=()=>setMode('login');$('signupTab').onclick=()=>setMode('signup');
 
 function errorText(e){
-const c=e?.code||'';
-const m={
-'auth/billing-not-enabled':tr('ارسال پیامک به تنظیمات پرداخت Firebase نیاز دارد.','Firebase billing setup is required for SMS.'),
-'auth/operation-not-allowed':tr('ورود با شماره تلفن در Firebase فعال نیست.','Phone sign-in is not enabled in Firebase.'),
-'auth/invalid-phone-number':tr('شماره تلفن معتبر نیست.','Invalid phone number.'),
-'auth/too-many-requests':tr('درخواست‌ها زیاد است؛ بعداً دوباره تلاش کن.','Too many attempts. Try again later.'),
-'auth/invalid-verification-code':tr('کد تأیید اشتباه است.','Incorrect verification code.'),
-'auth/code-expired':tr('کد منقضی شده؛ دوباره درخواست بده.','Code expired; request another.')
-};
-return m[c]||e?.message||tr('خطای نامشخص','Unknown error');
+ const c=e?.code||'';
+ const m={
+ 'auth/billing-not-enabled':tr('ارسال پیامک به تنظیمات پرداخت Firebase نیاز دارد.','Firebase billing setup is required for SMS.'),
+ 'auth/operation-not-allowed':tr('ورود با شماره تلفن در Firebase فعال نیست.','Phone sign-in is not enabled in Firebase.'),
+ 'auth/invalid-phone-number':tr('شماره تلفن معتبر نیست.','Invalid phone number.'),
+ 'auth/too-many-requests':tr('درخواست‌ها زیاد است؛ بعداً دوباره تلاش کن.','Too many attempts. Try again later.'),
+ 'auth/invalid-verification-code':tr('کد تأیید اشتباه است.','Incorrect verification code.'),
+ 'auth/code-expired':tr('کد منقضی شده؛ دوباره درخواست بده.','Code expired; request another.')
+ };
+ return m[c]||e?.message||tr('خطای نامشخص','Unknown error');
 }
-
 function getVerifier(){
-if(verifier){try{verifier.clear()}catch(e){}}
-verifier=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});
-return verifier;
+ if(verifier){try{verifier.clear()}catch(e){}}
+ verifier=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});return verifier;
 }
-
 $('sendCodeBtn').onclick=async()=>{
-const phone=$('phoneInput').value.trim().replace(/[\s()-]/g,'');
-if(!/^\+[1-9]\d{7,14}$/.test(phone)){
-showStatus(tr('شماره را با کد کشور وارد کن؛ مثل +989123456789','Enter phone with country code.'),true,'authStatus');return;
-}
-if(mode==='signup'&&$('nameInput').value.trim().length<2){
-showStatus(tr('نام کامل را وارد کن.','Enter your full name.'),true,'authStatus');return;
-}
-$('sendCodeBtn').disabled=true;
-try{
-confirmation=await signInWithPhoneNumber(auth,phone,getVerifier());
-$('codeWrap').classList.remove('hidden');
-showStatus(tr('کد تأیید ارسال شد.','Verification code sent.'),false,'authStatus');
-}catch(e){
-showStatus(errorText(e),true,'authStatus');
-if(verifier){try{verifier.clear()}catch(x){}verifier=null;}
-}finally{$('sendCodeBtn').disabled=false;}
+ const phone=$('phoneInput').value.trim().replace(/[\s()-]/g,'');
+ if(!/^\+[1-9]\d{7,14}$/.test(phone))return showStatus(tr('شماره را با کد کشور وارد کن؛ مثل +989123456789','Enter phone with country code.'),true,'authStatus');
+ if(mode==='signup'&&$('nameInput').value.trim().length<2)return showStatus(tr('نام کامل را وارد کن.','Enter your full name.'),true,'authStatus');
+ $('sendCodeBtn').disabled=true;
+ try{
+  confirmation=await signInWithPhoneNumber(auth,phone,getVerifier());
+  $('codeWrap').classList.remove('hidden');showStatus(tr('کد تأیید ارسال شد.','Verification code sent.'),false,'authStatus');
+ }catch(e){
+  showStatus(errorText(e),true,'authStatus');if(verifier){try{verifier.clear()}catch(x){}verifier=null;}
+ }finally{$('sendCodeBtn').disabled=false;}
 };
-
 $('verifyBtn').onclick=async()=>{
-if(!confirmation)return showStatus(tr('ابتدا کد را درخواست کن.','Request a code first.'),true,'authStatus');
-const code=$('codeInput').value.trim();
-if(!code)return showStatus(tr('کد را وارد کن.','Enter the code.'),true,'authStatus');
-$('verifyBtn').disabled=true;
-try{
-const result=await confirmation.confirm(code);
-if(mode==='signup'){
-const name=$('nameInput').value.trim();
-await updateProfile(result.user,{displayName:name});
-await set(ref(db,'publicProfiles/'+result.user.uid),{name,photo:'',bio:'',updatedAt:Date.now()});
-}
-showStatus(tr('ورود موفق بود.','Signed in successfully.'),false,'authStatus');
-}catch(e){showStatus(errorText(e),true,'authStatus');}
-finally{$('verifyBtn').disabled=false;}
+ if(!confirmation)return showStatus(tr('ابتدا کد را درخواست کن.','Request a code first.'),true,'authStatus');
+ const code=$('codeInput').value.trim();if(!code)return showStatus(tr('کد را وارد کن.','Enter the code.'),true,'authStatus');
+ $('verifyBtn').disabled=true;
+ try{
+  const result=await confirmation.confirm(code);
+  if(mode==='signup'){
+   const name=$('nameInput').value.trim();
+   await updateProfile(result.user,{displayName:name});
+   const existing=await get(ref(db,'publicProfiles/'+result.user.uid));
+   if(!existing.exists())await set(ref(db,'publicProfiles/'+result.user.uid),{name,photo:'',bio:'',updatedAt:Date.now()});
+  }
+  showStatus(tr('ورود موفق بود.','Signed in successfully.'),false,'authStatus');
+ }catch(e){showStatus(errorText(e),true,'authStatus');}
+ finally{$('verifyBtn').disabled=false;}
 };
 
 async function getProfile(uid){
-if(profiles[uid])return profiles[uid];
-const s=await get(ref(db,'publicProfiles/'+uid));
-const p=s.val()||{name:tr('کاربر NEXORA','NEXORA user'),photo:'',bio:''};
-profiles[uid]=p;
-return p;
+ if(profiles[uid])return profiles[uid];
+ const s=await get(ref(db,'publicProfiles/'+uid));
+ const p=s.val()||{name:tr('کاربر NEXORA','NEXORA user'),photo:'',bio:''};
+ profiles[uid]=p;return p;
 }
-
 async function loadProfile(){
-const p=await getProfile(user.uid);
-const name=p.name||user.displayName||'NEXORA';
-$('sideName').textContent=name;
-$('sideUid').textContent='ID: '+user.uid;
-$('sideAvatar').src=avatarSrc(p.photo);
-$('profileAvatar').src=avatarSrc(p.photo);
-$('profileName').value=name;
-$('profileBio').value=p.bio||'';
-$('profilePreviewName').textContent=name;
-$('profilePreviewUid').textContent='ID: '+user.uid;
-$('welcomeName').textContent=tr('سلام، '+name,'Hello, '+name);
+ const p=await getProfile(user.uid),name=p.name||user.displayName||'NEXORA';
+ $('sideName').textContent=name;$('sideUid').textContent='ID: '+user.uid;
+ $('sideAvatar').src=avatarSrc(p.photo);$('profileAvatar').src=avatarSrc(p.photo);
+ $('profileName').value=name;$('profileBio').value=p.bio||'';
+ $('profilePreviewName').textContent=name;$('profilePreviewUid').textContent='ID: '+user.uid;
+ $('welcomeName').textContent=tr('سلام، '+name,'Hello, '+name);
 }
 
 $('photoInput').onchange=async()=>{
-const file=$('photoInput').files?.[0];if(!file)return;
-if(!file.type.startsWith('image/'))return showStatus(tr('فقط عکس انتخاب کن.','Choose an image file.'),true);
-if(file.size>10*1024*1024)return showStatus(tr('حجم عکس باید کمتر از ۱۰ مگابایت باشد.','Image must be under 10 MB.'),true);
-try{
-const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});
-const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=data});
-const c=document.createElement('canvas');
-const scale=Math.min(1,320/Math.max(img.width,img.height));
-c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
-c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-pendingPhoto=c.toDataURL('image/jpeg',.58);
-$('profileAvatar').src=pendingPhoto;
-showStatus(tr('عکس آماده است؛ ذخیره تغییرات را بزن.','Photo ready. Save your changes.'));
-}catch(e){showStatus(tr('خواندن عکس ناموفق بود.','Could not read image.'),true);}
+ const file=$('photoInput').files?.[0];if(!file)return;
+ if(!file.type.startsWith('image/'))return showStatus(tr('فقط عکس انتخاب کن.','Choose an image file.'),true);
+ if(file.size>10*1024*1024)return showStatus(tr('حجم عکس باید کمتر از ۱۰ مگابایت باشد.','Image must be under 10 MB.'),true);
+ try{
+  const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});
+  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=data});
+  const c=document.createElement('canvas'),scale=Math.min(1,320/Math.max(img.width,img.height));
+  c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  pendingPhoto=c.toDataURL('image/jpeg',.58);$('profileAvatar').src=pendingPhoto;
+  showStatus(tr('عکس آماده است؛ ذخیره تغییرات را بزن.','Photo ready. Save your changes.'));
+ }catch(e){showStatus(tr('خواندن عکس ناموفق بود.','Could not read image.'),true);}
 };
-
 $('saveProfileBtn').onclick=async()=>{
-const name=$('profileName').value.trim(),bio=$('profileBio').value.trim();
-if(name.length<2)return showStatus(tr('نام باید حداقل دو حرف باشد.','Name must be at least 2 characters.'),true);
-$('saveProfileBtn').disabled=true;
-try{
-const old=await get(ref(db,'publicProfiles/'+user.uid)),p=old.val()||{};
-await set(ref(db,'publicProfiles/'+user.uid),{name,bio,photo:pendingPhoto||p.photo||'',updatedAt:Date.now()});
-await updateProfile(user,{displayName:name});
-pendingPhoto=null;profiles[user.uid]=null;
-await loadProfile();
-showStatus(tr('پروفایل با موفقیت ذخیره شد.','Profile saved successfully.'));
-}catch(e){showStatus(errorText(e),true);}
-finally{$('saveProfileBtn').disabled=false;}
+ const name=$('profileName').value.trim(),bio=$('profileBio').value.trim();
+ if(name.length<2)return showStatus(tr('نام باید حداقل دو حرف باشد.','Name must be at least 2 characters.'),true);
+ $('saveProfileBtn').disabled=true;
+ try{
+  const old=await get(ref(db,'publicProfiles/'+user.uid)),p=old.val()||{};
+  await set(ref(db,'publicProfiles/'+user.uid),{name,bio,photo:pendingPhoto||p.photo||'',updatedAt:Date.now()});
+  await updateProfile(user,{displayName:name});pendingPhoto=null;profiles[user.uid]=null;
+  await loadProfile();showStatus(tr('پروفایل با موفقیت ذخیره شد.','Profile saved successfully.'));
+ }catch(e){showStatus(errorText(e),true);}
+ finally{$('saveProfileBtn').disabled=false;}
 };
-
 $('copyUidBtn').onclick=async()=>{
-try{await navigator.clipboard.writeText(user.uid);showStatus(tr('شناسه کپی شد.','ID copied.'));}
-catch(e){showStatus(user.uid);}
+ try{await navigator.clipboard.writeText(user.uid);showStatus(tr('شناسه کپی شد.','ID copied.'));}
+ catch(e){showStatus(user.uid);}
 };
 
+function presenceFor(uid){return presences[uid]||{};}
+function statusHtml(uid){
+ const p=presenceFor(uid),online=p.state==='online';
+ return `<span class="dot ${online?'online':''}"></span>${safe(lastSeenText(p))}`;
+}
 function chatMarkup(uid,p,last){
-return `<div class="list-row"><img class="avatar" src="${avatarSrc(p.photo)}" alt=""><div class="person-info"><strong>${safe(p.name||tr('بدون نام','Unnamed'))}</strong><small>${safe(last?.text||uid)}</small></div><button data-open-chat="${safe(uid)}">${tr('پیام','Message')}</button></div>`;
+ const lastText=last?.text||uid;
+ return `<div class="list-row"><img class="avatar" src="${avatarSrc(p.photo)}" alt=""><div class="person-info"><strong>${safe(p.name||tr('بدون نام','Unnamed'))}</strong><small>${statusHtml(uid)}</small><small>${safe(lastText)}</small></div><button data-open-chat="${safe(uid)}">${tr('پیام','Message')}</button></div>`;
 }
-
 function renderContacts(){
-const q=$('contactSearch').value.trim().toLowerCase(),uids=Object.keys(contacts);
-$('contactCount').textContent=String(uids.length);
-$('statContacts').textContent=String(uids.length);
-const filtered=uids.filter(uid=>{
-const p=profiles[uid]||{};
-return(p.name||'').toLowerCase().includes(q)||uid.toLowerCase().includes(q);
-});
-if(!filtered.length){
-$('contactsList').innerHTML=`<div class="empty">${uids.length?tr('مخاطبی پیدا نشد.','No matching contact.'):tr('هنوز مخاطبی اضافه نکرده‌ای. شناسه دوستت را وارد کن.','No contacts yet.')}</div>`;
-return;
+ const q=$('contactSearch').value.trim().toLowerCase(),uids=Object.keys(contacts);
+ $('contactCount').textContent=String(uids.length);$('statContacts').textContent=String(uids.length);
+ const filtered=uids.filter(uid=>{const p=profiles[uid]||{};return(p.name||'').toLowerCase().includes(q)||uid.toLowerCase().includes(q);});
+ if(!filtered.length){
+  $('contactsList').innerHTML=`<div class="empty">${uids.length?tr('مخاطبی پیدا نشد.','No matching contact.'):tr('هنوز مخاطبی اضافه نکرده‌ای. شناسه دوستت را وارد کن.','No contacts yet.')}</div>`;return;
+ }
+ $('contactsList').innerHTML=filtered.map(uid=>{
+  const p=profiles[uid]||{};
+  return `<div class="list-row"><img class="avatar" src="${avatarSrc(p.photo)}" alt=""><div class="person-info"><strong>${safe(p.name||tr('کاربر NEXORA','NEXORA user'))}</strong><small>${statusHtml(uid)}</small><small>${safe(uid)}</small></div><button data-open-chat="${safe(uid)}">${tr('پیام','Message')}</button></div>`;
+ }).join('');
+ $('contactsList').querySelectorAll('[data-open-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.openChat));
 }
-$('contactsList').innerHTML=filtered.map(uid=>{
-const p=profiles[uid]||{};
-return `<div class="list-row"><img class="avatar" src="${avatarSrc(p.photo)}" alt=""><div class="person-info"><strong>${safe(p.name||tr('کاربر NEXORA','NEXORA user'))}</strong><small>${safe(uid)}</small></div><button data-open-chat="${safe(uid)}">${tr('پیام','Message')}</button></div>`;
-}).join('');
-$('contactsList').querySelectorAll('[data-open-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.openChat));
+function watchPresence(uid){
+ if(presences['_watch_'+uid])return;
+ const stop=onValue(ref(db,'presence/'+uid),snap=>{
+  presences[uid]=snap.val()||{};
+  renderContacts();if(activeUid===uid)updateChatPresence();
+ });
+ presences['_watch_'+uid]=stop;
 }
-
+function stopPresenceWatches(){
+ Object.keys(presences).filter(k=>k.startsWith('_watch_')).forEach(k=>{try{presences[k]()}catch(e){}});
+ presences={};
+}
 async function refreshContactProfiles(){
-profiles={};
-await Promise.all(Object.keys(contacts).map(uid=>getProfile(uid)));
-renderContacts();
-await refreshChats();
+ const ids=Object.keys(contacts);
+ await Promise.all(ids.map(async uid=>{await getProfile(uid);watchPresence(uid);}));
+ renderContacts();await refreshChats();startDeliveryWatchers();
 }
-
+function startDeliveryWatchers(){
+ if(!user)return;
+ Object.keys(contacts).forEach(uid=>{
+  const chatId=key(user.uid,uid);
+  if(deliveryStops[chatId])return;
+  deliveryStops[chatId]=onChildAdded(ref(db,'chats/'+chatId+'/messages'),snap=>{
+   const m=snap.val();if(!m||m.sender===user.uid)return;
+   const receiptRef=ref(db,'chats/'+chatId+'/receipts/'+snap.key+'/'+user.uid);
+   get(receiptRef).then(s=>{
+    const old=s.val()||{};
+    if(!old.deliveredAt)set(receiptRef,{deliveredAt:Date.now(),readAt:old.readAt||null}).catch(console.warn);
+   }).catch(console.warn);
+  });
+ });
+}
+function stopDeliveryWatchers(){
+ Object.values(deliveryStops).forEach(fn=>{try{fn()}catch(e){}});
+ deliveryStops={};
+}
 $('addContactBtn').onclick=async()=>{
-const uid=$('contactUid').value.trim();
-if(!uid||uid===user.uid)return showStatus(tr('شناسه معتبر وارد کن.','Enter a valid user ID.'),true);
-$('addContactBtn').disabled=true;
-try{
-const s=await get(ref(db,'publicProfiles/'+uid));
-if(!s.exists())return showStatus(tr('کاربری با این شناسه پیدا نشد.','No user found with this ID.'),true);
-await set(ref(db,'users/'+user.uid+'/contacts/'+uid),{addedAt:Date.now()});
-const cid=key(user.uid,uid);
-await update(ref(db,'chats/'+cid+'/members'),{[user.uid]:true,[uid]:true});
-profiles[uid]=s.val();
-$('contactUid').value='';
-showStatus(tr('مخاطب اضافه شد.','Contact added.'));
-}catch(e){showStatus(errorText(e),true);}
-finally{$('addContactBtn').disabled=false;}
+ const uid=$('contactUid').value.trim();
+ if(!uid||uid===user.uid)return showStatus(tr('شناسه معتبر وارد کن.','Enter a valid user ID.'),true);
+ $('addContactBtn').disabled=true;
+ try{
+  const s=await get(ref(db,'publicProfiles/'+uid));
+  if(!s.exists())return showStatus(tr('کاربری با این شناسه پیدا نشد.','No user found with this ID.'),true);
+  await set(ref(db,'users/'+user.uid+'/contacts/'+uid),{addedAt:Date.now()});
+  await update(ref(db,'chats/'+key(user.uid,uid)+'/members'),{[user.uid]:true,[uid]:true});
+  profiles[uid]=s.val();$('contactUid').value='';
+  showStatus(tr('مخاطب اضافه شد.','Contact added.'));
+ }catch(e){showStatus(errorText(e),true);}
+ finally{$('addContactBtn').disabled=false;}
 };
 
 async function refreshChats(){
-const uids=Object.keys(contacts),rows=[];
-for(const uid of uids){
-try{
-const id=key(user.uid,uid),s=await get(ref(db,'chats/'+id));
-if(!s.exists())continue;
-const msgs=s.val()?.messages||{};
-const last=Object.values(msgs).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
-rows.push({uid,p:await getProfile(uid),last});
-}catch(e){console.warn(e);}
+ const uids=Object.keys(contacts),rows=[];
+ for(const uid of uids){
+  try{
+   const id=key(user.uid,uid),s=await get(ref(db,'chats/'+id));
+   if(!s.exists())continue;
+   const msgs=s.val()?.messages||{};
+   const last=Object.values(msgs).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
+   rows.push({uid,p:await getProfile(uid),last});
+  }catch(e){console.warn(e);}
+ }
+ rows.sort((a,b)=>(b.last?.createdAt||0)-(a.last?.createdAt||0));
+ $('statChats').textContent=String(rows.length);
+ const q=$('chatSearch').value.trim().toLowerCase();
+ const filtered=rows.filter(x=>(x.p.name||'').toLowerCase().includes(q)||x.uid.toLowerCase().includes(q));
+ $('chatsList').innerHTML=filtered.map(x=>chatMarkup(x.uid,x.p,x.last)).join('')||`<div class="empty">${tr('هنوز گفت‌وگویی نداری.','No conversations yet.')}</div>`;
+ $('homeRecent').innerHTML=rows.slice(0,3).map(x=>chatMarkup(x.uid,x.p,x.last)).join('')||`<div class="empty">${tr('هنوز گفت‌وگویی نداری.','No conversations yet.')}</div>`;
+ document.querySelectorAll('[data-open-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.openChat));
 }
-rows.sort((a,b)=>(b.last?.createdAt||0)-(a.last?.createdAt||0));
-$('statChats').textContent=String(rows.length);
-const q=$('chatSearch').value.trim().toLowerCase();
-const filtered=rows.filter(x=>(x.p.name||'').toLowerCase().includes(q)||x.uid.toLowerCase().includes(q));
-$('chatsList').innerHTML=filtered.map(x=>chatMarkup(x.uid,x.p,x.last)).join('')||`<div class="empty">${tr('هنوز گفت‌وگویی نداری.','No conversations yet.')}</div>`;
-$('homeRecent').innerHTML=rows.slice(0,3).map(x=>chatMarkup(x.uid,x.p,x.last)).join('')||`<div class="empty">${tr('هنوز گفت‌وگویی نداری.','No conversations yet.')}</div>`;
-document.querySelectorAll('[data-open-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.openChat));
+
+/* حضور آنلاین و آخرین بازدید */
+async function startPresence(){
+ const myRef=ref(db,'presence/'+user.uid);
+ const connectedRef=ref(db,'.info/connected');
+ if(stopMyPresence)stopMyPresence();
+ stopMyPresence=onValue(connectedRef,async snap=>{
+  if(snap.val()===true){
+   try{
+    await onDisconnect(myRef).set({state:'offline',lastSeen:serverTimestamp()});
+    await set(myRef,{state:'online',lastSeen:serverTimestamp()});
+    $('myPresence').textContent=tr('● آنلاین','● Online');
+   }catch(e){console.warn('Presence:',e);}
+  }
+ });
+}
+function updateChatPresence(){
+ if(!activeUid)return;
+ const p=presenceFor(activeUid),online=p.state==='online';
+ $('chatPresence').className='presence '+(online?'online':'');
+ $('chatPresence').innerHTML=statusHtml(activeUid);
 }
 
-/* اصلاح اصلی دریافت پیام‌ها */
-async function openChat(uid){
-try{
-const p=await getProfile(uid);
-activeUid=uid;
-activeChat=key(user.uid,uid);
-
-await update(ref(db,'chats/'+activeChat+'/members'),{
-[user.uid]:true,
-[uid]:true
-});
-
-$('chatName').textContent=p.name||tr('کاربر NEXORA','NEXORA user');
-$('chatUid').textContent=uid;
-$('chatAvatar').src=avatarSrc(p.photo);
-$('chatPanel').classList.remove('hidden');
-$('messages').innerHTML='';
-$('chatPanel').scrollIntoView({behavior:'smooth',block:'start'});
-
-if(stopMessages)stopMessages();
-
-const messageData={};
-
+/* تیک پیام‌ها و خوانده‌شدن */
+let messageData={},receiptData={};
 function renderMessages(){
-const arr=Object.entries(messageData).map(([id,m])=>({id,...m}));
-arr.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-
-$('messages').innerHTML=arr.map(m=>`
-<div class="bubble ${m.sender===user.uid?'mine':''}">
-${safe(m.text)}
-<time>${new Date(m.createdAt||Date.now()).toLocaleTimeString(lang==='fa'?'fa-IR':'en-US',{hour:'2-digit',minute:'2-digit'})}</time>
-</div>`).join('');
-
-$('messages').scrollTop=$('messages').scrollHeight;
+ const arr=Object.entries(messageData).map(([id,m])=>({id,...m}));
+ arr.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+ $('messages').innerHTML=arr.map(m=>{
+  let ticks='';
+  if(m.sender===user.uid){
+   const r=receiptData[m.id]?.[activeUid]||{};
+   ticks=r.readAt?'<span class="ticks read">✓✓</span>':r.deliveredAt?'<span class="ticks">✓✓</span>':'<span class="ticks">✓</span>';
+  }
+  return `<div class="bubble ${m.sender===user.uid?'mine':''}">${safe(m.text)}<time>${formatTime(m.createdAt)}${ticks}</time></div>`;
+ }).join('');
+ $('messages').scrollTop=$('messages').scrollHeight;
 }
-
-stopMessages=onChildAdded(
-ref(db,'chats/'+activeChat+'/messages'),
-snap=>{
-messageData[snap.key]=snap.val();
-renderMessages();
-},
-error=>{
-console.error('NEXORA message listener error:',error);
-showStatus(errorText(error),true);
+async function markMessageReceived(messageId,read=false){
+ if(!activeChat||!activeUid)return;
+ const r=ref(db,'chats/'+activeChat+'/receipts/'+messageId+'/'+user.uid);
+ try{
+  const s=await get(r),old=s.val()||{};
+  await set(r,{deliveredAt:old.deliveredAt||Date.now(),readAt:read?(old.readAt||Date.now()):(old.readAt||null)});
+ }catch(e){console.warn('Receipt:',e);}
 }
-);
-
-}catch(e){
-console.error('NEXORA openChat error:',e);
-showStatus(errorText(e),true);
+async function openChat(uid){
+ try{
+  const p=await getProfile(uid);activeUid=uid;activeChat=key(user.uid,uid);
+  await update(ref(db,'chats/'+activeChat+'/members'),{[user.uid]:true,[uid]:true});
+  $('chatName').textContent=p.name||tr('کاربر NEXORA','NEXORA user');
+  $('chatUid').textContent=uid;$('chatAvatar').src=avatarSrc(p.photo);
+  $('chatPanel').classList.remove('hidden');$('messages').innerHTML='';
+  $('chatPanel').scrollIntoView({behavior:'smooth',block:'start'});
+  if(stopMessages)stopMessages();if(stopReceipts)stopReceipts();if(stopChatPresence)stopChatPresence();
+  messageData={};receiptData={};updateChatPresence();
+  stopChatPresence=onValue(ref(db,'presence/'+uid),snap=>{
+   presences[uid]=snap.val()||{};updateChatPresence();renderContacts();
+  });
+  stopReceipts=onValue(ref(db,'chats/'+activeChat+'/receipts'),snap=>{
+   receiptData=snap.val()||{};renderMessages();
+  });
+  stopMessages=onChildAdded(ref(db,'chats/'+activeChat+'/messages'),snap=>{
+   const m=snap.val();if(!m)return;
+   messageData[snap.key]=m;renderMessages();
+   if(m.sender!==user.uid)markMessageReceived(snap.key,true);
+  },e=>showStatus(errorText(e),true));
+ }catch(e){console.error(e);showStatus(errorText(e),true);}
 }
-}
-
 $('closeChatBtn').onclick=()=>{
-$('chatPanel').classList.add('hidden');
-if(stopMessages)stopMessages();
-stopMessages=null;
-activeChat=null;
-activeUid=null;
+ $('chatPanel').classList.add('hidden');
+ if(stopMessages)stopMessages();if(stopReceipts)stopReceipts();if(stopChatPresence)stopChatPresence();
+ stopMessages=null;stopReceipts=null;stopChatPresence=null;activeChat=null;activeUid=null;
 };
-
 async function sendMessage(){
-const text=$('messageInput').value.trim();
-if(!text||!activeChat)return;
-
-$('sendMessageBtn').disabled=true;
-try{
-const messageRef=push(ref(db,'chats/'+activeChat+'/messages'));
-await set(messageRef,{
-sender:user.uid,
-text,
-createdAt:Date.now()
-});
-$('messageInput').value='';
-await refreshChats();
-}catch(e){
-console.error('NEXORA send error:',e);
-showStatus(errorText(e),true);
-}finally{
-$('sendMessageBtn').disabled=false;
+ const text=$('messageInput').value.trim();if(!text||!activeChat)return;
+ $('sendMessageBtn').disabled=true;
+ try{
+  const messageRef=push(ref(db,'chats/'+activeChat+'/messages'));
+  await set(messageRef,{sender:user.uid,text,createdAt:Date.now()});
+  messageData[messageRef.key]={sender:user.uid,text,createdAt:Date.now()};
+  renderMessages();$('messageInput').value='';await refreshChats();
+ }catch(e){console.error(e);showStatus(errorText(e),true);}
+ finally{$('sendMessageBtn').disabled=false;}
 }
-}
-
 $('sendMessageBtn').onclick=sendMessage;
 $('messageInput').addEventListener('keydown',e=>{
-if(e.key==='Enter'&&!e.shiftKey){
-e.preventDefault();
-sendMessage();
-}
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}
 });
 
 function goPage(page){
-document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
-$('page-'+page).classList.remove('hidden');
-$('chatPanel').classList.add('hidden');
-if(stopMessages)stopMessages();
-stopMessages=null;
-activeChat=null;
-activeUid=null;
-
-document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-
-const titles={
-home:tr('خانه','Home'),
-contacts:tr('مخاطبان','Contacts'),
-chats:tr('پیام‌ها','Messages'),
-profile:tr('پروفایل','Profile'),
-settings:tr('تنظیمات','Settings')
-};
-$('pageTitle').textContent=titles[page];
-
-if(page==='profile')loadProfile();
-if(page==='contacts')renderContacts();
-if(page==='chats')refreshChats();
-window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+ $('page-'+page).classList.remove('hidden');$('chatPanel').classList.add('hidden');
+ if(stopMessages)stopMessages();if(stopReceipts)stopReceipts();if(stopChatPresence)stopChatPresence();
+ stopMessages=null;stopReceipts=null;stopChatPresence=null;activeChat=null;activeUid=null;
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ const titles={home:tr('خانه','Home'),contacts:tr('مخاطبان','Contacts'),chats:tr('پیام‌ها','Messages'),profile:tr('پروفایل','Profile'),settings:tr('تنظیمات','Settings')};
+ $('pageTitle').textContent=titles[page];
+ if(page==='profile')loadProfile();if(page==='contacts')renderContacts();if(page==='chats')refreshChats();
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goPage(b.dataset.go));
-$('goContacts').onclick=()=>goPage('contacts');
-$('goChats').onclick=()=>goPage('chats');
-$('contactSearch').oninput=renderContacts;
-$('chatSearch').oninput=refreshChats;
+$('goContacts').onclick=()=>goPage('contacts');$('goChats').onclick=()=>goPage('chats');
+$('contactSearch').oninput=renderContacts;$('chatSearch').oninput=refreshChats;
 
 async function logout(){
-if(stopMessages)stopMessages();
-if(stopContacts)stopContacts();
-await signOut(auth);
+ if(stopMessages)stopMessages();if(stopReceipts)stopReceipts();if(stopChatPresence)stopChatPresence();
+ if(stopContacts)stopContacts();if(stopMyPresence)stopMyPresence();
+ stopPresenceWatches();stopDeliveryWatchers();
+ await signOut(auth);
 }
 ['logoutBtn','topLogout','settingsLogout'].forEach(id=>$(id).onclick=logout);
 
 onAuthStateChanged(auth,async u=>{
-user=u;
-$('authView').classList.toggle('hidden',!!u);
-$('appView').classList.toggle('hidden',!u);
-
-if(!u){
-if(stopMessages)stopMessages();
-if(stopContacts)stopContacts();
-stopMessages=null;
-stopContacts=null;
-return;
-}
-
-try{
-await loadProfile();
-if(stopContacts)stopContacts();
-
-stopContacts=onValue(
-ref(db,'users/'+u.uid+'/contacts'),
-async snap=>{
-contacts=snap.val()||{};
-await refreshContactProfiles();
-},
-e=>showStatus(errorText(e),true)
-);
-
-goPage('home');
-}catch(e){
-showStatus(errorText(e),true);
-}
+ user=u;$('authView').classList.toggle('hidden',!!u);$('appView').classList.toggle('hidden',!u);
+ if(!u){
+  if(stopMessages)stopMessages();if(stopReceipts)stopReceipts();if(stopChatPresence)stopChatPresence();
+  if(stopContacts)stopContacts();if(stopMyPresence)stopMyPresence();
+  stopPresenceWatches();stopDeliveryWatchers();
+  stopMessages=null;stopReceipts=null;stopChatPresence=null;stopContacts=null;stopMyPresence=null;
+  return;
+ }
+ try{
+  await loadProfile();startPresence();
+  if(stopContacts)stopContacts();stopPresenceWatches();stopDeliveryWatchers();
+  stopContacts=onValue(ref(db,'users/'+u.uid+'/contacts'),async snap=>{
+   contacts=snap.val()||{};await refreshContactProfiles();
+  },e=>showStatus(errorText(e),true));
+  goPage('home');
+ }catch(e){showStatus(errorText(e),true);}
 });
 </script>
 </body>
