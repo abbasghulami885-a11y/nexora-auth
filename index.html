@@ -7,7 +7,9 @@
 <title>NEXORA</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -87,10 +89,6 @@ body {
   outline: none;
 }
 
-.field input:focus {
-  border-color: #9b75ff;
-}
-
 .submit {
   width: 100%;
   padding: 15px;
@@ -125,7 +123,7 @@ body {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 #recaptcha-container {
@@ -134,12 +132,108 @@ body {
   justify-content: center;
   overflow: hidden;
 }
+
+/* صفحه اصلی */
+
+#homePage {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#10152e,#251044,#111b45);
+  padding: 25px 18px;
+}
+
+.homeHeader {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.homeLogo {
+  font-size: 35px;
+  font-weight: bold;
+  color: #a78bfa;
+  letter-spacing: 3px;
+}
+
+.welcome {
+  color: #e0d9ff;
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.userInfo {
+  color: #bcb3dc;
+  font-size: 13px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.homeContent {
+  max-width: 600px;
+  margin: auto;
+}
+
+.homeCard {
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 15px;
+  text-align: right;
+}
+
+.homeCard h3 {
+  color: #c4a8ff;
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.homeCard p {
+  color: #d5d3eb;
+  font-size: 14px;
+  margin: 0;
+}
+
+.homeButton {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 12px;
+  background: #39265f;
+  color: white;
+  font-family: Tahoma;
+  font-size: 15px;
+  text-align: right;
+}
+
+.logoutButton {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 12px;
+  background: #a83252;
+  color: white;
+  font-family: Tahoma;
+  font-size: 15px;
+}
+
+.homeFooter {
+  text-align: center;
+  color: #aaa5c5;
+  font-size: 12px;
+  margin-top: 30px;
+}
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- صفحه ورود و ثبت نام -->
+
+<div class="container" id="authPage">
 
   <div class="logo">NEXORA</div>
   <div class="subtitle">به دنیای ارتباطات خوش آمدید</div>
@@ -151,7 +245,7 @@ body {
 
   <form id="phoneForm">
 
-    <div class="field" id="nameField">
+    <div class="field hidden" id="nameField">
       <label>نام کامل</label>
       <input type="text" id="fullName" placeholder="نام خود را وارد کنید">
     </div>
@@ -177,11 +271,11 @@ body {
   <div id="codeSection" class="hidden">
 
     <div class="field">
-      <label>کد تأیید پیامک‌شده</label>
+      <label>کد تأیید</label>
       <input
         type="text"
         id="verificationCode"
-        placeholder="کد پیامک‌شده را وارد کنید"
+        placeholder="کد تأیید را وارد کنید"
         inputmode="numeric"
       >
     </div>
@@ -200,6 +294,68 @@ body {
 
 </div>
 
+<!-- صفحه اصلی -->
+
+<div id="homePage">
+
+  <div class="homeHeader">
+    <div class="homeLogo">NEXORA</div>
+
+    <div class="welcome">
+      خوش آمدی به خانواده NEXORA!
+    </div>
+
+    <div class="userInfo" id="userInfo">
+      کاربر NEXORA
+    </div>
+  </div>
+
+  <div class="homeContent">
+
+    <div class="homeCard">
+      <h3>👤 پروفایل من</h3>
+      <p>مشاهده و مدیریت اطلاعات حساب کاربری</p>
+      <button class="homeButton" type="button">
+        پروفایل من
+      </button>
+    </div>
+
+    <div class="homeCard">
+      <h3>💬 پیام‌ها</h3>
+      <p>بخش پیام‌رسانی NEXORA</p>
+      <button class="homeButton" type="button">
+        پیام‌های من
+      </button>
+    </div>
+
+    <div class="homeCard">
+      <h3>🔔 اعلان‌ها</h3>
+      <p>مشاهده اعلان‌ها و خبرهای جدید</p>
+      <button class="homeButton" type="button">
+        اعلان‌های من
+      </button>
+    </div>
+
+    <div class="homeCard">
+      <h3>⚙️ تنظیمات</h3>
+      <p>مدیریت تنظیمات حساب کاربری</p>
+      <button class="homeButton" type="button">
+        تنظیمات
+      </button>
+    </div>
+
+    <button class="logoutButton" id="logoutButton" type="button">
+      خروج از حساب
+    </button>
+
+  </div>
+
+  <div class="homeFooter">
+    NEXORA © 2026 - ارتباط بدون مرز
+  </div>
+
+</div>
+
 <script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
@@ -208,7 +364,8 @@ import {
   getAuth,
   RecaptchaVerifier,
   signInWithPhoneNumber,
-  updateProfile
+  updateProfile,
+  signOut
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -228,14 +385,20 @@ let currentMode = "login";
 let confirmationResult = null;
 let recaptchaVerifier = null;
 
+const authPage = document.getElementById("authPage");
+const homePage = document.getElementById("homePage");
+
 const loginTab = document.getElementById("loginTab");
 const signupTab = document.getElementById("signupTab");
+
 const nameField = document.getElementById("nameField");
 const phoneForm = document.getElementById("phoneForm");
 const phoneInput = document.getElementById("phone");
 const fullName = document.getElementById("fullName");
+
 const codeSection = document.getElementById("codeSection");
 const message = document.getElementById("message");
+
 const sendCodeButton = document.getElementById("sendCode");
 const verifyCodeButton = document.getElementById("verifyCode");
 
@@ -243,12 +406,39 @@ function showMessage(text) {
   message.textContent = text;
 }
 
+function showHome(user) {
+  authPage.style.display = "none";
+  homePage.style.display = "block";
+
+  document.body.style.display = "block";
+  document.body.style.padding = "0";
+
+  const displayName = user.displayName || "کاربر NEXORA";
+  const phone = user.phoneNumber || "";
+
+  document.getElementById("userInfo").textContent =
+    displayName + (phone ? " | " + phone : "");
+}
+
+function showAuth() {
+  homePage.style.display = "none";
+  authPage.style.display = "block";
+
+  document.body.style.display = "flex";
+  document.body.style.alignItems = "center";
+  document.body.style.justifyContent = "center";
+  document.body.style.padding = "20px";
+}
+
 function showForm(mode) {
   currentMode = mode;
+
   phoneForm.reset();
   document.getElementById("verificationCode").value = "";
+
   codeSection.classList.add("hidden");
   phoneForm.classList.remove("hidden");
+
   confirmationResult = null;
 
   nameField.classList.toggle("hidden", mode !== "signup");
@@ -289,7 +479,7 @@ phoneForm.addEventListener("submit", async (event) => {
   const name = fullName.value.trim();
 
   if (!phone.startsWith("+") || phone.length < 8) {
-    showMessage("شماره را با کد کشور وارد کن؛ مثال: +491234567890");
+    showMessage("شماره را با کد کشور وارد کن.");
     return;
   }
 
@@ -340,7 +530,7 @@ verifyCodeButton.addEventListener("click", async () => {
   }
 
   if (!code) {
-    showMessage("کد پیامک‌شده را وارد کن.");
+    showMessage("کد تأیید را وارد کن.");
     return;
   }
 
@@ -360,11 +550,7 @@ verifyCodeButton.addEventListener("click", async () => {
       }
     }
 
-    showMessage(
-      "خوش آمدی! ورود به NEXORA موفق بود."
-    );
-
-    codeSection.classList.add("hidden");
+    showHome(result.user);
 
   } catch (error) {
     console.error(error);
@@ -372,6 +558,18 @@ verifyCodeButton.addEventListener("click", async () => {
 
   } finally {
     verifyCodeButton.disabled = false;
+  }
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    confirmationResult = null;
+    showAuth();
+    showForm("login");
+  } catch (error) {
+    console.error(error);
+    alert("خروج از حساب موفق نشد.");
   }
 });
 
