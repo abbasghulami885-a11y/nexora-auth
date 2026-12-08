@@ -18,6 +18,7 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 .field{margin-bottom:15px}
 .field label{display:block;margin-bottom:8px;font-size:14px}
 .field input{width:100%;padding:14px;border-radius:10px;border:1px solid #62538b;background:#17172f;color:white;font-size:15px}
+input{font-family:Tahoma}
 .submit,.logoutButton{width:100%;padding:15px;margin-top:8px;border:0;border-radius:11px;background:linear-gradient(90deg,#7029d4,#315ce5);color:white;font-size:16px;font-weight:bold}
 .message{text-align:center;margin-top:16px;font-size:14px;line-height:1.8;color:#c9b8ff;overflow-wrap:anywhere}
 .footer{text-align:center;color:#aaa5c5;font-size:12px;margin-top:25px}
@@ -33,14 +34,22 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 .homeButton{width:100%;margin-top:10px;text-align:right;font-family:Tahoma;font-size:15px}
 .logoutButton{background:#a83252}
 #chatPanel{max-width:600px;margin:auto}
-#chatPanel input{width:100%;padding:13px;margin:7px 0 12px;border-radius:9px;background:#17172f;color:white;border:1px solid #62538b}
+#chatPanel input,.profileInput{width:100%;padding:13px;margin:7px 0 12px;border-radius:9px;background:#17172f;color:white;border:1px solid #62538b}
 #chatMessages{background:rgba(255,255,255,.08);border-radius:12px;padding:12px;min-height:150px;max-height:300px;overflow-y:auto;margin:15px 0}
 .chatMessage{background:#39265f;padding:10px;border-radius:10px;margin:8px 0;text-align:right;overflow-wrap:anywhere}
 .chatMessage small{display:block;color:#c9b8ff;font-size:10px;margin-top:5px}
 .backButton{background:#555;color:white;border:0;border-radius:9px;padding:12px;margin-bottom:12px}
-.contactItem{background:#39265f;padding:14px;border-radius:10px;margin:8px 0;cursor:pointer;overflow-wrap:anywhere}
-.contactItem button{background:#3156d8;color:white;border:0;padding:9px 14px;border-radius:8px;margin-top:8px;font-family:Tahoma}
+.contactItem{background:#39265f;padding:13px;border-radius:12px;margin:9px 0;display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.contactInfo{flex:1;min-width:0}
+.contactInfo strong{display:block;margin-bottom:6px}
+.contactInfo small{font-size:10px;color:#c9b8ff;overflow-wrap:anywhere}
+.contactItem button{background:#3156d8;color:white;border:0;padding:9px 12px;border-radius:8px;font-family:Tahoma}
+.avatar{width:48px;height:48px;min-width:48px;border-radius:50%;background:#6740a2;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profileAvatar{width:90px;height:90px;margin:10px auto 18px;border-radius:50%;background:#6740a2;display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden}
+.profileAvatar img{width:100%;height:100%;object-fit:cover}
 .sectionTitle{color:#c4a8ff;margin:20px 0 10px}
+.profileHint{font-size:12px;color:#c9b8ff;line-height:1.8}
 </style>
 </head>
 
@@ -92,9 +101,11 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
   </div>
 
   <div class="homeContent" id="mainMenu">
+
     <div class="homeCard">
       <h3>👤 پروفایل من</h3>
-      <p>مشاهده اطلاعات حساب کاربری</p>
+      <p>مشاهده و ویرایش نام و عکس پروفایل</p>
+      <button class="homeButton" id="openProfile" type="button">ویرایش پروفایل</button>
     </div>
 
     <div class="homeCard">
@@ -116,6 +127,27 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
     <button class="logoutButton" id="logoutButton" type="button">خروج از حساب</button>
   </div>
 
+  <div id="profilePanel" class="hidden" style="max-width:600px;margin:auto">
+    <button class="backButton" id="backProfile" type="button">بازگشت</button>
+
+    <div class="homeCard">
+      <h3>👤 پروفایل من</h3>
+
+      <div class="profileAvatar" id="myAvatar">N</div>
+
+      <label>نام نمایشی</label>
+      <input class="profileInput" id="profileName" placeholder="نام خود را وارد کنید">
+
+      <label>لینک مستقیم عکس پروفایل</label>
+      <input class="profileInput" id="profilePhoto" placeholder="https://example.com/photo.jpg">
+
+      <p class="profileHint">لینک مستقیم عکس باید با https:// شروع شود. فعلاً می‌توانی لینک یک تصویر اینترنتی را وارد کنی.</p>
+
+      <button class="submit" id="saveProfile" type="button">ذخیره تغییرات</button>
+      <div class="message" id="profileStatus"></div>
+    </div>
+  </div>
+
   <div id="chatPanel" class="hidden">
     <button class="backButton" id="backHome" type="button">بازگشت به صفحه اصلی</button>
 
@@ -133,7 +165,10 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
     </div>
 
     <div id="conversation" class="homeCard hidden">
-      <h3 id="conversationTitle">گفت‌وگو</h3>
+      <div id="conversationHeader" style="display:flex;align-items:center;gap:12px">
+        <div class="avatar" id="conversationAvatar">N</div>
+        <h3 id="conversationTitle">گفت‌وگو</h3>
+      </div>
       <div id="chatMessages"></div>
       <input id="messageInput" placeholder="پیام خود را بنویس...">
       <button class="submit" id="sendMessage" type="button">ارسال پیام</button>
@@ -150,7 +185,8 @@ import {
   RecaptchaVerifier,
   signInWithPhoneNumber,
   updateProfile,
-  signOut
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
@@ -183,11 +219,52 @@ let recaptchaVerifier = null;
 let currentChatId = null;
 let stopMessages = null;
 let stopContacts = null;
+let currentContact = null;
 
 const $ = id => document.getElementById(id);
 
 function showMessage(text) {
   $("message").textContent = text;
+}
+
+function safePhoto(url) {
+  return typeof url === "string" && /^https?:\/\//i.test(url)
+    ? url : "";
+}
+
+function makeAvatar(container, name, photo) {
+  container.innerHTML = "";
+  const url = safePhoto(photo);
+
+  if (url) {
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "عکس پروفایل";
+    img.onerror = () => {
+      container.textContent = (name || "N").charAt(0);
+    };
+    container.appendChild(img);
+  } else {
+    container.textContent = (name || "N").charAt(0);
+  }
+}
+
+// ذخیره پروفایل عمومی کاربر در Firebase
+async function syncMyProfile(user) {
+  const profileRef = ref(db, "publicProfiles/" + user.uid);
+  const snapshot = await get(profileRef);
+  const old = snapshot.exists() ? snapshot.val() : {};
+
+  const name = user.displayName || old.name || "کاربر NEXORA";
+  const photo = safePhoto(user.photoURL || old.photoURL || "");
+
+  await set(profileRef, {
+    name: name,
+    photoURL: photo,
+    updatedAt: Date.now()
+  });
+
+  return {name, photoURL: photo};
 }
 
 function showHome(user) {
@@ -297,18 +374,119 @@ $("verifyCode").addEventListener("click", async () => {
 
     if (currentMode === "signup") {
       const name = $("fullName").value.trim();
+
       if (name) {
         await updateProfile(result.user, {displayName: name});
       }
     }
 
+    await syncMyProfile(result.user);
     showHome(result.user);
+
   } catch (error) {
     console.error(error);
     showMessage("خطا: " + error.message);
   } finally {
     $("verifyCode").disabled = false;
   }
+});
+
+// بررسی ورود کاربر و بازیابی پروفایل
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    try {
+      await syncMyProfile(user);
+      showHome(user);
+    } catch (error) {
+      console.error(error);
+      showHome(user);
+    }
+  } else {
+    showAuth();
+  }
+});
+
+// نمایش بخش پروفایل
+$("openProfile").addEventListener("click", async () => {
+  $("mainMenu").classList.add("hidden");
+  $("profilePanel").classList.remove("hidden");
+  $("profileStatus").textContent = "";
+
+  try {
+    const snapshot = await get(
+      ref(db, "publicProfiles/" + auth.currentUser.uid)
+    );
+
+    const data = snapshot.exists() ? snapshot.val() : {};
+
+    $("profileName").value =
+      data.name || auth.currentUser.displayName || "";
+
+    $("profilePhoto").value =
+      data.photoURL || auth.currentUser.photoURL || "";
+
+    makeAvatar($("myAvatar"), $("profileName").value, $("profilePhoto").value);
+  } catch (error) {
+    $("profileStatus").textContent = "خطا: " + error.message;
+  }
+});
+
+// پیش‌نمایش عکس پروفایل
+$("profilePhoto").addEventListener("input", () => {
+  makeAvatar($("myAvatar"), $("profileName").value, $("profilePhoto").value);
+});
+
+$("profileName").addEventListener("input", () => {
+  makeAvatar($("myAvatar"), $("profileName").value, $("profilePhoto").value);
+});
+
+// ذخیره تغییرات پروفایل
+$("saveProfile").addEventListener("click", async () => {
+  const user = auth.currentUser;
+  const name = $("profileName").value.trim();
+  const photo = $("profilePhoto").value.trim();
+
+  if (!name) {
+    $("profileStatus").textContent = "نام خود را وارد کن.";
+    return;
+  }
+
+  if (photo && !safePhoto(photo)) {
+    $("profileStatus").textContent = "لینک عکس معتبر نیست.";
+    return;
+  }
+
+  try {
+    $("saveProfile").disabled = true;
+
+    await updateProfile(user, {
+      displayName: name,
+      photoURL: safePhoto(photo) || null
+    });
+
+    await set(ref(db, "publicProfiles/" + user.uid), {
+      name: name,
+      photoURL: safePhoto(photo),
+      updatedAt: Date.now()
+    });
+
+    $("userInfo").textContent =
+      name + (user.phoneNumber ? " | " + user.phoneNumber : "");
+
+    makeAvatar($("myAvatar"), name, photo);
+    $("profileStatus").textContent = "پروفایل با موفقیت ذخیره شد.";
+
+  } catch (error) {
+    console.error(error);
+    $("profileStatus").textContent = "خطا: " + error.message;
+  } finally {
+    $("saveProfile").disabled = false;
+  }
+});
+
+$("backProfile").addEventListener("click", () => {
+  $("profilePanel").classList.add("hidden");
+  $("mainMenu").classList.remove("hidden");
 });
 
 // بازکردن بخش پیام‌ها
@@ -324,25 +502,27 @@ $("backHome").addEventListener("click", () => {
     stopMessages();
     stopMessages = null;
   }
+
   if (stopContacts) {
     stopContacts();
     stopContacts = null;
   }
 
   currentChatId = null;
+  currentContact = null;
   $("conversation").classList.add("hidden");
   $("chatPanel").classList.add("hidden");
   $("mainMenu").classList.remove("hidden");
 });
 
-// ذخیره و نمایش مخاطبان
+// نمایش فهرست مخاطبان همراه نام و عکس
 function loadContacts() {
   if (stopContacts) stopContacts();
 
   const myUid = auth.currentUser.uid;
   const contactsRef = ref(db, "users/" + myUid + "/contacts");
 
-  stopContacts = onValue(contactsRef, snapshot => {
+  stopContacts = onValue(contactsRef, async snapshot => {
     const list = $("contactsList");
     list.innerHTML = "";
 
@@ -351,27 +531,54 @@ function loadContacts() {
       return;
     }
 
-    snapshot.forEach(item => {
-      const contact = item.val();
-      const uid = contact.uid || item.key;
+    for (const item of Object.values(snapshot.val())) {
+      const contact = item;
+      const uid = contact.uid;
 
-      const box = document.createElement("div");
-      box.className = "contactItem";
+      if (!uid) continue;
 
-      const title = document.createElement("div");
-      title.textContent = contact.name || "مخاطب NEXORA";
+      try {
+        const profileSnapshot = await get(
+          ref(db, "publicProfiles/" + uid)
+        );
 
-      const idText = document.createElement("small");
-      idText.textContent = uid;
+        const profile = profileSnapshot.exists()
+          ? profileSnapshot.val()
+          : {};
 
-      const button = document.createElement("button");
-      button.textContent = "بازکردن گفت‌وگو";
-      button.type = "button";
-      button.addEventListener("click", () => openChat(uid, contact.name));
+        const name = profile.name || contact.name || "کاربر NEXORA";
+        const photo = profile.photoURL || "";
 
-      box.append(title, idText, button);
-      list.appendChild(box);
-    });
+        const box = document.createElement("div");
+        box.className = "contactItem";
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        makeAvatar(avatar, name, photo);
+
+        const info = document.createElement("div");
+        info.className = "contactInfo";
+
+        const title = document.createElement("strong");
+        title.textContent = name;
+
+        const idText = document.createElement("small");
+        idText.textContent = uid;
+
+        info.append(title, idText);
+
+        const button = document.createElement("button");
+        button.textContent = "گفت‌وگو";
+        button.type = "button";
+        button.addEventListener("click", () => openChat(uid, name, photo));
+
+        box.append(avatar, info, button);
+        list.appendChild(box);
+
+      } catch (error) {
+        console.error("Contact profile error:", error);
+      }
+    }
   }, error => {
     $("chatStatus").textContent = "خطای مخاطبان: " + error.message;
   });
@@ -395,6 +602,17 @@ $("addContact").addEventListener("click", async () => {
   try {
     $("addContact").disabled = true;
 
+    const publicRef = ref(db, "publicProfiles/" + otherUid);
+    const profileSnapshot = await get(publicRef);
+
+    if (!profileSnapshot.exists()) {
+      $("chatStatus").textContent =
+        "پروفایل این کاربر هنوز ثبت نشده است. لطفاً از او بخواه یک بار وارد NEXORA شود.";
+      return;
+    }
+
+    const profile = profileSnapshot.val();
+
     const contactRef = ref(db, "users/" + myUid + "/contacts/" + otherUid);
     const snapshot = await get(contactRef);
 
@@ -403,7 +621,7 @@ $("addContact").addEventListener("click", async () => {
     } else {
       await set(contactRef, {
         uid: otherUid,
-        name: "مخاطب NEXORA",
+        name: profile.name || "کاربر NEXORA",
         addedAt: Date.now()
       });
 
@@ -418,8 +636,8 @@ $("addContact").addEventListener("click", async () => {
   }
 });
 
-// بازکردن گفت‌وگو با مخاطب
-async function openChat(otherUid, contactName) {
+// بازکردن گفت‌وگو
+async function openChat(otherUid, contactName, contactPhoto) {
   const myUid = auth.currentUser.uid;
 
   if (!otherUid || otherUid === myUid) return;
@@ -441,9 +659,12 @@ async function openChat(otherUid, contactName) {
     }
 
     currentChatId = chatId;
+    currentContact = otherUid;
 
     $("conversation").classList.remove("hidden");
-    $("conversationTitle").textContent = contactName || "گفت‌وگو با مخاطب";
+    $("conversationTitle").textContent = contactName || "گفت‌وگو";
+    makeAvatar($("conversationAvatar"), contactName, contactPhoto);
+
     $("chatStatus").textContent = "گفت‌وگو آماده است.";
 
     if (stopMessages) stopMessages();
@@ -469,7 +690,7 @@ async function openChat(otherUid, contactName) {
         content.textContent = data.text || "";
 
         const sender = document.createElement("small");
-        sender.textContent = data.sender === myUid ? "شما" : "مخاطب";
+        sender.textContent = data.sender === myUid ? "شما" : contactName;
 
         bubble.append(content, sender);
         area.appendChild(bubble);
@@ -488,9 +709,9 @@ async function openChat(otherUid, contactName) {
 
 // ارسال پیام
 $("sendMessage").addEventListener("click", async () => {
-  const text = $("messageInput").value.trim();
+  const messageText = $("messageInput").value.trim();
 
-  if (!text || !currentChatId) return;
+  if (!messageText || !currentChatId) return;
 
   try {
     $("sendMessage").disabled = true;
@@ -498,12 +719,13 @@ $("sendMessage").addEventListener("click", async () => {
     const messagesRef = ref(db, "chats/" + currentChatId + "/messages");
 
     await push(messagesRef, {
-      text: text,
+      text: messageText,
       sender: auth.currentUser.uid,
       createdAt: Date.now()
     });
 
     $("messageInput").value = "";
+
   } catch (error) {
     console.error(error);
     $("chatStatus").textContent = "ارسال پیام ناموفق بود: " + error.message;
@@ -522,15 +744,18 @@ $("logoutButton").addEventListener("click", async () => {
 
     confirmationResult = null;
     currentChatId = null;
+    currentContact = null;
+
     showAuth();
     showForm("login");
+
   } catch (error) {
     alert("خروج موفق نشد: " + error.message);
   }
 });
 
 console.log("NEXORA connected to Firebase");
-</script>
 
+</script>
 </body>
 </html>
