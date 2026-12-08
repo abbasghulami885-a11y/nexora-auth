@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090909">
+ <link rel="manifest" href="./manifest.json">
 <title>NEXORA</title>
 <style>
 :root{
@@ -575,5 +576,13 @@ onAuthStateChanged(auth,async u=>{
  }catch(e){showStatus(errorText(e),true);}
 });
 </script>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("NEXORA PWA:", error));
+  });
+}
+ </script>
 </body>
 </html>
