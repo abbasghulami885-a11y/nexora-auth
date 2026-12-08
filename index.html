@@ -7,9 +7,7 @@
 <title>NEXORA</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -93,25 +91,6 @@ body {
   border-color: #9b75ff;
 }
 
-.password-box {
-  position: relative;
-}
-
-.password-box input {
-  padding-left: 65px;
-}
-
-.show-password {
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #bca9ff;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
 .submit {
   width: 100%;
   padding: 15px;
@@ -125,12 +104,17 @@ body {
   cursor: pointer;
 }
 
+.submit:disabled {
+  opacity: .6;
+}
+
 .message {
   text-align: center;
   margin-top: 16px;
   font-size: 14px;
   line-height: 1.8;
   color: #c9b8ff;
+  overflow-wrap: anywhere;
 }
 
 .footer {
@@ -143,6 +127,13 @@ body {
 .hidden {
   display: none;
 }
+
+#recaptcha-container {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
 </style>
 </head>
 
@@ -154,65 +145,52 @@ body {
   <div class="subtitle">به دنیای ارتباطات خوش آمدید</div>
 
   <div class="tabs">
-    <button id="loginTab" class="active"
-      onclick="showForm('login')">ورود</button>
-    <button id="signupTab"
-      onclick="showForm('signup')">ثبت‌نام</button>
+    <button id="loginTab" class="active" type="button">ورود</button>
+    <button id="signupTab" type="button">ثبت‌نام</button>
   </div>
 
-  <form id="loginForm">
-    <div class="field">
-      <label>شماره تلفن</label>
-      <input type="tel" id="loginPhone"
-        placeholder="شماره تلفن خود را وارد کنید"
-        required>
-    </div>
+  <form id="phoneForm">
 
-    <div class="field">
-      <label>رمز عبور</label>
-      <div class="password-box">
-        <input type="password" id="loginPassword"
-          placeholder="رمز عبور"
-          required>
-        <button type="button" class="show-password"
-          onclick="togglePassword('loginPassword',this)">نمایش</button>
-      </div>
-    </div>
-
-    <button class="submit" type="submit">ورود به حساب</button>
-  </form>
-
-  <form id="signupForm" class="hidden">
-    <div class="field">
+    <div class="field" id="nameField">
       <label>نام کامل</label>
-      <input type="text" id="fullName"
-        placeholder="نام خود را وارد کنید" required>
+      <input type="text" id="fullName" placeholder="نام خود را وارد کنید">
     </div>
 
     <div class="field">
-      <label>شماره تلفن</label>
-      <input type="tel" id="signupPhone"
-        placeholder="شماره تلفن" required>
+      <label>شماره تلفن با کد کشور</label>
+      <input
+        type="tel"
+        id="phone"
+        placeholder="+491234567890"
+        required
+      >
     </div>
 
-    <div class="field">
-      <label>ایمیل</label>
-      <input type="email" id="email"
-        placeholder="example@email.com" required>
-    </div>
+    <button class="submit" id="sendCode" type="submit">
+      ارسال کد تأیید
+    </button>
 
-    <div class="field">
-      <label>رمز عبور</label>
-      <div class="password-box">
-        <input type="password" id="signupPassword"
-          placeholder="حداقل ۶ حرف" minlength="6" required>
-        <button type="button" class="show-password"
-          onclick="togglePassword('signupPassword',this)">نمایش</button>
-      </div>
-    </div>
+    <div id="recaptcha-container"></div>
 
-    <button class="submit" type="submit">ایجاد حساب کاربری</button>
   </form>
+
+  <div id="codeSection" class="hidden">
+
+    <div class="field">
+      <label>کد تأیید پیامک‌شده</label>
+      <input
+        type="text"
+        id="verificationCode"
+        placeholder="کد پیامک‌شده را وارد کنید"
+        inputmode="numeric"
+      >
+    </div>
+
+    <button class="submit" id="verifyCode" type="button">
+      تأیید کد و ورود
+    </button>
+
+  </div>
 
   <div class="message" id="message"></div>
 
@@ -222,45 +200,15 @@ body {
 
 </div>
 
-<script>
-function showForm(type) {
-  document.getElementById('loginForm').classList.toggle('hidden', type !== 'login');
-  document.getElementById('signupForm').classList.toggle('hidden', type !== 'signup');
-  document.getElementById('loginTab').classList.toggle('active', type === 'login');
-  document.getElementById('signupTab').classList.toggle('active', type === 'signup');
-  document.getElementById('message').textContent = '';
-}
-
-function togglePassword(id, button) {
-  const input = document.getElementById(id);
-  if (input.type === 'password') {
-    input.type = 'text';
-    button.textContent = 'مخفی';
-  } else {
-    input.type = 'password';
-    button.textContent = 'نمایش';
-  }
-}
-
-document.getElementById('loginForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  document.getElementById('message').textContent =
-    'صفحه ورود آماده است؛ برای ورود واقعی باید احراز هویت Firebase وصل شود.';
-});
-
-document.getElementById('signupForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  document.getElementById('message').textContent =
-    'فرم ثبت‌نام تکمیل شد؛ برای ساخت حساب واقعی باید Firebase وصل شود.';
-});
-</script>
-  
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
 import {
   getAuth,
   RecaptchaVerifier,
-  signInWithPhoneNumber
+  signInWithPhoneNumber,
+  updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -275,11 +223,161 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-window.nexoraAuth = auth;
+
+let currentMode = "login";
+let confirmationResult = null;
+let recaptchaVerifier = null;
+
+const loginTab = document.getElementById("loginTab");
+const signupTab = document.getElementById("signupTab");
+const nameField = document.getElementById("nameField");
+const phoneForm = document.getElementById("phoneForm");
+const phoneInput = document.getElementById("phone");
+const fullName = document.getElementById("fullName");
+const codeSection = document.getElementById("codeSection");
+const message = document.getElementById("message");
+const sendCodeButton = document.getElementById("sendCode");
+const verifyCodeButton = document.getElementById("verifyCode");
+
+function showMessage(text) {
+  message.textContent = text;
+}
+
+function showForm(mode) {
+  currentMode = mode;
+  phoneForm.reset();
+  document.getElementById("verificationCode").value = "";
+  codeSection.classList.add("hidden");
+  phoneForm.classList.remove("hidden");
+  confirmationResult = null;
+
+  nameField.classList.toggle("hidden", mode !== "signup");
+
+  loginTab.classList.toggle("active", mode === "login");
+  signupTab.classList.toggle("active", mode === "signup");
+
+  showMessage("");
+}
+
+loginTab.addEventListener("click", () => showForm("login"));
+signupTab.addEventListener("click", () => showForm("signup"));
+
+function setupRecaptcha() {
+  if (!recaptchaVerifier) {
+    recaptchaVerifier = new RecaptchaVerifier(
+      auth,
+      "recaptcha-container",
+      {
+        size: "normal",
+        callback: () => {
+          showMessage("تأیید امنیتی انجام شد.");
+        },
+        "expired-callback": () => {
+          showMessage("تأیید امنیتی منقضی شد. دوباره تلاش کن.");
+        }
+      }
+    );
+  }
+
+  return recaptchaVerifier;
+}
+
+phoneForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const phone = phoneInput.value.trim();
+  const name = fullName.value.trim();
+
+  if (!phone.startsWith("+") || phone.length < 8) {
+    showMessage("شماره را با کد کشور وارد کن؛ مثال: +491234567890");
+    return;
+  }
+
+  if (currentMode === "signup" && !name) {
+    showMessage("لطفاً نام کامل خود را وارد کن.");
+    return;
+  }
+
+  try {
+    sendCodeButton.disabled = true;
+    showMessage("در حال آماده‌سازی ارسال کد...");
+
+    const verifier = setupRecaptcha();
+
+    const result = await signInWithPhoneNumber(
+      auth,
+      phone,
+      verifier
+    );
+
+    confirmationResult = result;
+
+    phoneForm.classList.add("hidden");
+    codeSection.classList.remove("hidden");
+
+    showMessage("کد تأیید برای شماره شما ارسال شد.");
+
+  } catch (error) {
+    console.error(error);
+    showMessage("ارسال کد موفق نشد: " + error.message);
+
+    if (recaptchaVerifier) {
+      recaptchaVerifier.clear();
+      recaptchaVerifier = null;
+    }
+
+  } finally {
+    sendCodeButton.disabled = false;
+  }
+});
+
+verifyCodeButton.addEventListener("click", async () => {
+  const code = document.getElementById("verificationCode").value.trim();
+
+  if (!confirmationResult) {
+    showMessage("ابتدا کد تأیید را درخواست کن.");
+    return;
+  }
+
+  if (!code) {
+    showMessage("کد پیامک‌شده را وارد کن.");
+    return;
+  }
+
+  try {
+    verifyCodeButton.disabled = true;
+    showMessage("در حال بررسی کد...");
+
+    const result = await confirmationResult.confirm(code);
+
+    if (currentMode === "signup") {
+      const name = fullName.value.trim();
+
+      if (name) {
+        await updateProfile(result.user, {
+          displayName: name
+        });
+      }
+    }
+
+    showMessage(
+      "خوش آمدی! ورود به NEXORA موفق بود."
+    );
+
+    codeSection.classList.add("hidden");
+
+  } catch (error) {
+    console.error(error);
+    showMessage("کد تأیید درست نیست یا خطایی رخ داده است: " + error.message);
+
+  } finally {
+    verifyCodeButton.disabled = false;
+  }
+});
 
 console.log("NEXORA Firebase connected");
+
 </script>
- 
 
 </body>
 </html>
