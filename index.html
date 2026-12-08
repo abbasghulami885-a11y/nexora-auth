@@ -38,6 +38,9 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 .chatMessage{background:#39265f;padding:10px;border-radius:10px;margin:8px 0;text-align:right;overflow-wrap:anywhere}
 .chatMessage small{display:block;color:#c9b8ff;font-size:10px;margin-top:5px}
 .backButton{background:#555;color:white;border:0;border-radius:9px;padding:12px;margin-bottom:12px}
+.contactItem{background:#39265f;padding:14px;border-radius:10px;margin:8px 0;cursor:pointer;overflow-wrap:anywhere}
+.contactItem button{background:#3156d8;color:white;border:0;padding:9px 14px;border-radius:8px;margin-top:8px;font-family:Tahoma}
+.sectionTitle{color:#c4a8ff;margin:20px 0 10px}
 </style>
 </head>
 
@@ -115,15 +118,22 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 
   <div id="chatPanel" class="hidden">
     <button class="backButton" id="backHome" type="button">بازگشت به صفحه اصلی</button>
+
     <div class="homeCard">
-      <h3>💬 پیام‌رسان NEXORA</h3>
-      <p>شناسه کاربری مخاطب را وارد کن:</p>
+      <h3>👥 مخاطبان من</h3>
+      <p>شناسه کاربری دوست خود را وارد کن:</p>
       <input id="recipientUid" placeholder="شناسه کاربری مخاطب">
-      <button class="submit" id="startChat" type="button">شروع گفت‌وگو</button>
+      <button class="submit" id="addContact" type="button">افزودن مخاطب</button>
       <div class="message" id="chatStatus"></div>
     </div>
 
-    <div id="conversation" class="hidden">
+    <div class="homeCard">
+      <h3 class="sectionTitle">فهرست مخاطبان</h3>
+      <div id="contactsList">در حال بارگذاری مخاطبان...</div>
+    </div>
+
+    <div id="conversation" class="homeCard hidden">
+      <h3 id="conversationTitle">گفت‌وگو</h3>
       <div id="chatMessages"></div>
       <input id="messageInput" placeholder="پیام خود را بنویس...">
       <button class="submit" id="sendMessage" type="button">ارسال پیام</button>
@@ -132,6 +142,7 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 </div>
 
 <script type="module">
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
@@ -171,6 +182,7 @@ let confirmationResult = null;
 let recaptchaVerifier = null;
 let currentChatId = null;
 let stopMessages = null;
+let stopContacts = null;
 
 const $ = id => document.getElementById(id);
 
@@ -299,23 +311,74 @@ $("verifyCode").addEventListener("click", async () => {
   }
 });
 
+// بازکردن بخش پیام‌ها
 $("openMessages").addEventListener("click", () => {
   $("mainMenu").classList.add("hidden");
   $("chatPanel").classList.remove("hidden");
+  loadContacts();
 });
 
+// بازگشت به صفحه اصلی
 $("backHome").addEventListener("click", () => {
   if (stopMessages) {
     stopMessages();
     stopMessages = null;
   }
+  if (stopContacts) {
+    stopContacts();
+    stopContacts = null;
+  }
+
   currentChatId = null;
   $("conversation").classList.add("hidden");
   $("chatPanel").classList.add("hidden");
   $("mainMenu").classList.remove("hidden");
 });
 
-$("startChat").addEventListener("click", async () => {
+// ذخیره و نمایش مخاطبان
+function loadContacts() {
+  if (stopContacts) stopContacts();
+
+  const myUid = auth.currentUser.uid;
+  const contactsRef = ref(db, "users/" + myUid + "/contacts");
+
+  stopContacts = onValue(contactsRef, snapshot => {
+    const list = $("contactsList");
+    list.innerHTML = "";
+
+    if (!snapshot.exists()) {
+      list.textContent = "هنوز مخاطبی اضافه نکرده‌ای.";
+      return;
+    }
+
+    snapshot.forEach(item => {
+      const contact = item.val();
+      const uid = contact.uid || item.key;
+
+      const box = document.createElement("div");
+      box.className = "contactItem";
+
+      const title = document.createElement("div");
+      title.textContent = contact.name || "مخاطب NEXORA";
+
+      const idText = document.createElement("small");
+      idText.textContent = uid;
+
+      const button = document.createElement("button");
+      button.textContent = "بازکردن گفت‌وگو";
+      button.type = "button";
+      button.addEventListener("click", () => openChat(uid, contact.name));
+
+      box.append(title, idText, button);
+      list.appendChild(box);
+    });
+  }, error => {
+    $("chatStatus").textContent = "خطای مخاطبان: " + error.message;
+  });
+}
+
+// افزودن مخاطب
+$("addContact").addEventListener("click", async () => {
   const otherUid = $("recipientUid").value.trim();
   const myUid = auth.currentUser.uid;
 
@@ -325,12 +388,43 @@ $("startChat").addEventListener("click", async () => {
   }
 
   if (otherUid === myUid) {
-    $("chatStatus").textContent = "شناسه خودت را وارد نکن.";
+    $("chatStatus").textContent = "نمی‌توانی خودت را اضافه کنی.";
     return;
   }
 
   try {
-    $("startChat").disabled = true;
+    $("addContact").disabled = true;
+
+    const contactRef = ref(db, "users/" + myUid + "/contacts/" + otherUid);
+    const snapshot = await get(contactRef);
+
+    if (snapshot.exists()) {
+      $("chatStatus").textContent = "این مخاطب قبلاً اضافه شده است.";
+    } else {
+      await set(contactRef, {
+        uid: otherUid,
+        name: "مخاطب NEXORA",
+        addedAt: Date.now()
+      });
+
+      $("recipientUid").value = "";
+      $("chatStatus").textContent = "مخاطب با موفقیت اضافه شد.";
+    }
+  } catch (error) {
+    console.error(error);
+    $("chatStatus").textContent = "خطا: " + error.message;
+  } finally {
+    $("addContact").disabled = false;
+  }
+});
+
+// بازکردن گفت‌وگو با مخاطب
+async function openChat(otherUid, contactName) {
+  const myUid = auth.currentUser.uid;
+
+  if (!otherUid || otherUid === myUid) return;
+
+  try {
     $("chatStatus").textContent = "در حال بازکردن گفت‌وگو...";
 
     const chatId = [myUid, otherUid].sort().join("_");
@@ -347,7 +441,9 @@ $("startChat").addEventListener("click", async () => {
     }
 
     currentChatId = chatId;
+
     $("conversation").classList.remove("hidden");
+    $("conversationTitle").textContent = contactName || "گفت‌وگو با مخاطب";
     $("chatStatus").textContent = "گفت‌وگو آماده است.";
 
     if (stopMessages) stopMessages();
@@ -365,6 +461,7 @@ $("startChat").addEventListener("click", async () => {
 
       snapshot.forEach(item => {
         const data = item.val();
+
         const bubble = document.createElement("div");
         bubble.className = "chatMessage";
 
@@ -386,11 +483,10 @@ $("startChat").addEventListener("click", async () => {
   } catch (error) {
     console.error(error);
     $("chatStatus").textContent = "خطا: " + error.message;
-  } finally {
-    $("startChat").disabled = false;
   }
-});
+}
 
+// ارسال پیام
 $("sendMessage").addEventListener("click", async () => {
   const text = $("messageInput").value.trim();
 
@@ -416,10 +512,14 @@ $("sendMessage").addEventListener("click", async () => {
   }
 });
 
+// خروج از حساب
 $("logoutButton").addEventListener("click", async () => {
   try {
     if (stopMessages) stopMessages();
+    if (stopContacts) stopContacts();
+
     await signOut(auth);
+
     confirmationResult = null;
     currentChatId = null;
     showAuth();
