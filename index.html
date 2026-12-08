@@ -254,6 +254,32 @@ document.getElementById('signupForm').addEventListener('submit', function(e) {
     'فرم ثبت‌نام تکمیل شد؛ برای ساخت حساب واقعی باید Firebase وصل شود.';
 });
 </script>
+  
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  RecaptchaVerifier,
+  signInWithPhoneNumber
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCiXqkUyIiOtKzeSWdOiY5tgAxfpT4EP2Y",
+  authDomain: "nexora-f4a2e.firebaseapp.com",
+  projectId: "nexora-f4a2e",
+  storageBucket: "nexora-f4a2e.firebasestorage.app",
+  messagingSenderId: "562225494122",
+  appId: "1:562225494122:web:ba3e108b9d8b938c4e7213",
+  measurementId: "G-MQ7VRH6GQN"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+window.nexoraAuth = auth;
+
+console.log("NEXORA Firebase connected");
+</script>
+
 
 </body>
 </html>
