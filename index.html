@@ -107,5 +107,13 @@
     document.querySelectorAll('.close-dialog').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()}));
     (function restoreSession(){const phone=read(KEYS.session,null),user=phone&&read(KEYS.users,{})[phone];if(user){currentUser={phone,name:user.name,about:user.about||''};enterApp()}})();
   </script>
+  <div style="text-align:center; padding:40px 20px; color:white; background:#1E1A31; min-height:100vh;">
+  <h1 style="color:#8B5CF6; font-size:38px;">NEXORA</h1>
+  <p>Welcome to NEXORA</p>
+  <h2>دنیای ارتباطات شما</h2>
+  <button style="background:#5727B3; color:white; padding:14px 30px; border:0; border-radius:10px;">
+    شروع کنید
+  </button>
+  </div>
 </body>
 </html>
