@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090909">
- <link rel="manifest" href="./manifest.json">
+<link rel="manifest" href="./manifest.json">
 <title>NEXORA</title>
 <style>
 :root{
@@ -215,7 +215,7 @@ let lang=localStorage.getItem('nexora-language')||'fa';
 let mode='login',confirmation=null,verifier=null,user=null;
 let contacts={},profiles={},presences={},activeUid=null,activeChat=null;
 let stopContacts=null,stopMessages=null,stopReceipts=null,stopChatPresence=null,stopMyPresence=null;
-let pendingPhoto=null,deliveryStops={};
+let pendingPhoto=null,deliveryStops={},profileStops={};
 
 const tr=(fa,en)=>lang==='fa'?fa:en;
 const key=(a,b)=>[a,b].sort().join('_');
@@ -311,6 +311,49 @@ async function getProfile(uid){
  const p=s.val()||{name:tr('کاربر NEXORA','NEXORA user'),photo:'',bio:''};
  profiles[uid]=p;return p;
 }
+
+/* دریافت زنده نام و عکس پروفایل مخاطب */
+function watchProfile(uid){
+ if(profileStops[uid])return;
+
+ profileStops[uid]=onValue(ref(db,'publicProfiles/'+uid),snap=>{
+  const p=snap.val()||{
+   name:tr('کاربر NEXORA','NEXORA user'),
+   photo:'',
+   bio:''
+  };
+
+  profiles[uid]=p;
+
+  /* به‌روزرسانی فهرست مخاطبان */
+  renderContacts();
+
+  /* به‌روزرسانی نام و عکس در گفت‌وگوی باز */
+  if(activeUid===uid){
+   $('chatName').textContent=p.name||tr('کاربر NEXORA','NEXORA user');
+   $('chatAvatar').src=avatarSrc(p.photo);
+  }
+
+  /* به‌روزرسانی فهرست پیام‌ها و گفت‌وگوهای اخیر */
+  refreshChats();
+ },error=>{
+  console.warn('Profile listener:',error);
+ });
+}
+
+/* توقف شنونده پروفایل یک مخاطب */
+function stopProfileWatch(uid){
+ if(profileStops[uid]){
+  try{profileStops[uid]();}catch(e){}
+  delete profileStops[uid];
+ }
+}
+
+/* توقف تمام شنونده‌های پروفایل */
+function stopAllProfileWatches(){
+ Object.keys(profileStops).forEach(stopProfileWatch);
+}
+
 async function loadProfile(){
  const p=await getProfile(user.uid),name=p.name||user.displayName||'NEXORA';
  $('sideName').textContent=name;$('sideUid').textContent='ID: '+user.uid;
@@ -381,15 +424,55 @@ function watchPresence(uid){
  });
  presences['_watch_'+uid]=stop;
 }
+function stopPresenceWatch(uid){
+ const k='_watch_'+uid;
+ if(presences[k]){
+  try{presences[k]();}catch(e){}
+  delete presences[k];
+ }
+ delete presences[uid];
+}
 function stopPresenceWatches(){
- Object.keys(presences).filter(k=>k.startsWith('_watch_')).forEach(k=>{try{presences[k]()}catch(e){}});
+ Object.keys(presences).filter(k=>k.startsWith('_watch_')).forEach(k=>{
+  try{presences[k]();}catch(e){}
+ });
  presences={};
 }
+
+/* هماهنگ‌سازی شنونده‌ها با فهرست فعلی مخاطبان */
 async function refreshContactProfiles(){
  const ids=Object.keys(contacts);
- await Promise.all(ids.map(async uid=>{await getProfile(uid);watchPresence(uid);}));
- renderContacts();await refreshChats();startDeliveryWatchers();
+ const activeIds=new Set(ids);
+
+ /* توقف شنونده‌های مخاطبانی که دیگر در فهرست نیستند */
+ Object.keys(profileStops).forEach(uid=>{
+  if(!activeIds.has(uid)){
+   stopProfileWatch(uid);
+   delete profiles[uid];
+  }
+ });
+
+ Object.keys(presences).filter(k=>k.startsWith('_watch_')).forEach(k=>{
+  const uid=k.slice(7);
+  if(!activeIds.has(uid))stopPresenceWatch(uid);
+ });
+
+ /* دریافت اولیه و فعال‌سازی به‌روزرسانی زنده */
+ await Promise.all(ids.map(async uid=>{
+  try{
+   await getProfile(uid);
+   watchProfile(uid);
+   watchPresence(uid);
+  }catch(e){
+   console.warn('Contact profile:',uid,e);
+  }
+ }));
+
+ renderContacts();
+ await refreshChats();
+ startDeliveryWatchers();
 }
+
 function startDeliveryWatchers(){
  if(!user)return;
  Object.keys(contacts).forEach(uid=>{
@@ -425,6 +508,7 @@ $('addContactBtn').onclick=async()=>{
 };
 
 async function refreshChats(){
+ if(!user)return;
  const uids=Object.keys(contacts),rows=[];
  for(const uid of uids){
   try{
@@ -552,37 +636,56 @@ $('contactSearch').oninput=renderContacts;$('chatSearch').oninput=refreshChats;
 async function logout(){
  if(stopMessages)stopMessages();if(stopReceipts)stopReceipts();if(stopChatPresence)stopChatPresence();
  if(stopContacts)stopContacts();if(stopMyPresence)stopMyPresence();
- stopPresenceWatches();stopDeliveryWatchers();
+ stopPresenceWatches();
+ stopAllProfileWatches();
+ stopDeliveryWatchers();
  await signOut(auth);
 }
+
 ['logoutBtn','topLogout','settingsLogout'].forEach(id=>$(id).onclick=logout);
 
 onAuthStateChanged(auth,async u=>{
  user=u;$('authView').classList.toggle('hidden',!!u);$('appView').classList.toggle('hidden',!u);
+
  if(!u){
   if(stopMessages)stopMessages();if(stopReceipts)stopReceipts();if(stopChatPresence)stopChatPresence();
   if(stopContacts)stopContacts();if(stopMyPresence)stopMyPresence();
-  stopPresenceWatches();stopDeliveryWatchers();
-  stopMessages=null;stopReceipts=null;stopChatPresence=null;stopContacts=null;stopMyPresence=null;
+  stopPresenceWatches();
+  stopAllProfileWatches();
+  stopDeliveryWatchers();
+
+  stopMessages=null;stopReceipts=null;stopChatPresence=null;
+  stopContacts=null;stopMyPresence=null;
+  contacts={};profiles={};activeUid=null;activeChat=null;
   return;
  }
+
  try{
-  await loadProfile();startPresence();
-  if(stopContacts)stopContacts();stopPresenceWatches();stopDeliveryWatchers();
+  await loadProfile();
+  startPresence();
+
+  if(stopContacts)stopContacts();
+  stopPresenceWatches();
+  stopAllProfileWatches();
+  stopDeliveryWatchers();
+
   stopContacts=onValue(ref(db,'users/'+u.uid+'/contacts'),async snap=>{
-   contacts=snap.val()||{};await refreshContactProfiles();
+   contacts=snap.val()||{};
+   await refreshContactProfiles();
   },e=>showStatus(errorText(e),true));
+
   goPage('home');
  }catch(e){showStatus(errorText(e),true);}
 });
 </script>
- <script>
+
+<script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("NEXORA PWA:", error));
-  });
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .catch(error=>console.error("NEXORA PWA:",error));
+ });
 }
- </script>
+</script>
 </body>
 </html>
